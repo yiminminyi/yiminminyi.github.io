@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>利用低成本硬件学习精细双臂操作 · 论文图书馆</title><meta name="description" content="低成本双臂如何从少量示范学会开盖、插电池这类精细操作？">
+<link rel="icon" href="/img/favicon.png"><link rel="stylesheet" href="/papers/assets/library.css">
+<script src="/papers/assets/library.js" defer></script></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap" aria-label="主导航"><a class="brand" href="/papers/"><i aria-hidden="true"></i>论文图书馆</a><a href="/">返回博客</a></nav></header>
+<main class="wrap reader" id="main">
+<nav class="breadcrumb" aria-label="当前位置"><a href="/papers/">全部馆藏</a><span aria-hidden="true">/</span><span>ALOHA / ACT</span></nav>
+<header class="reader-head"><p class="kicker">RSS 2023 · 双语导读 · 入馆 <time datetime="2026-12-01">2026-12-01</time></p>
+<h1>利用低成本硬件学习精细双臂操作</h1><p class="reader-english" lang="en">Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware</p><p class="authors">Tony Z. Zhao, Vikash Kumar, Sergey Levine, Chelsea Finn</p><ul class="tags" aria-label="主题"><li>双臂操作</li><li>模仿学习</li><li>动作分块</li></ul>
+<div class="source-links"><a href="https://www.roboticsproceedings.org/rss19/p016.html">英文原文</a><a href="https://tonyzhaozh.github.io/aloha/">项目演示</a><a href="https://github.com/tonyzhaozh/act">代码</a><button class="bookmark" type="button" hidden data-save="aloha-act" aria-pressed="false" aria-label="加入想读：ALOHA / ACT"><span aria-hidden="true">＋</span> <b>想读</b></button></div></header>
+<nav class="toc" aria-label="导读目录"><a href="#problem">如何发现问题</a><a href="#method">从问题推导方法</a><a href="#evidence">哪些实验支撑结论</a><a href="#idea">可验证的后续问题</a></nav>
+<fieldset class="view" hidden data-view><legend>阅读语言</legend><label><input type="radio" name="language" value="both" checked>中英对照</label><label><input type="radio" name="language" value="zh">中文</label><label><input type="radio" name="language" value="en">English</label></fieldset>
+<article aria-label="双语论文导读"><section class="reading-section" id="problem"><h2><span lang="zh-CN">如何发现问题</span><small lang="en">Finding the problem</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">插电池等任务对两臂配合和接触精度敏感。用低成本硬件执行时，小误差可能逐步累积，使机器人进入示范中没出现过的状态。作者用具体的精细操作任务，把问题缩小到示范采集和动作预测两个环节。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Tasks such as inserting a battery require precise contact and coordination. Small execution errors can compound and push the robot into states absent from the demonstrations. The authors use concrete manipulation tasks to focus the problem on collecting demonstrations and predicting actions.</p></div></div>
+<a class="citation" href="https://arxiv.org/html/2304.13705v1#S1">原文 §I</a></section><section class="reading-section" id="method"><h2><span lang="zh-CN">从问题推导方法</span><small lang="en">Deriving the method</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">ALOHA 用主从机械臂采集双臂示范。ACT 用 Transformer 一次预测未来一段关节目标，以减少逐步预测带来的有效决策跨度。不同次预测会覆盖同一个执行时刻，时间集成把这些重叠预测加权融合，提高动作连续性。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">ALOHA records bimanual demonstrations with leader and follower arms. ACT uses a Transformer to predict a chunk of future joint targets, shortening the effective decision horizon. Temporal ensembling combines predictions from overlapping chunks for a smoother command at each step.</p></div></div>
+<a class="citation" href="https://arxiv.org/html/2304.13705v1#S4">原文 §III、§IV</a></section><section class="reading-section" id="evidence"><h2><span lang="zh-CN">哪些实验支撑结论</span><small lang="en">What the evidence supports</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">论文报告约 10 分钟示范数据下，开半透明调料盒和插电池等任务达到 80%–90% 成功率。仿真消融还显示，在作者测试的设置中，分块长度对成功率影响明显。对扣衬衫纽扣等更难任务，作者指出系统能力仍有限。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">The paper reports 80–90% success on tasks including opening a translucent cup and inserting a battery with roughly ten minutes of demonstrations. Its simulation ablations show that chunk length matters in the tested settings. The authors identify tasks such as buttoning a dress shirt as beyond the system&#39;s capabilities.</p></div></div>
+<a class="citation" href="https://arxiv.org/html/2304.13705v1#S6.SS1">原文 §V、§VI-A、结论</a></section><section class="reading-section" id="idea"><h2><span lang="zh-CN">可验证的后续问题</span><small lang="en">A testable follow-up</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">候选假设：时间集成在自由运动阶段有利于保持平滑，但在突然接触后，旧预测可能拖慢纠偏。先在仿真插接任务的接触前后注入同等扰动，比较原始 ACT、无时间集成、以及发生接触时降低旧预测权重的版本。分别记录成功率、首次有效纠偏延迟和动作变化幅度。真实系统若无法可靠估计接触时刻，方法收益可能下降。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Hypothesis: temporal ensembling smooths free motion, but older predictions may delay corrections after abrupt contact. In simulated insertion, apply matched disturbances before and after contact. Compare standard ACT, no ensembling, and a contact-triggered downweighting of older predictions. Measure success, time to first useful correction, and command variation. Benefits may shrink when contact cannot be detected reliably.</p></div></div>
+</section></article>
+<p class="scope">以上为中英对照导读。论文全文请通过英文原文链接阅读。</p>
+<aside class="related"><h2>相关馆藏</h2><ul><li><a href="/papers/diffusion-policy/">Diffusion Policy · 扩散策略：通过动作扩散学习视觉运动策略</a></li></ul></aside></main>
+<footer class="site-footer"><div class="wrap"><a href="/">我的博客</a><span>机器人与机械臂 · 双语研究馆藏</span></div></footer>
+</body></html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>扩散策略：通过动作扩散学习视觉运动策略 · 论文图书馆</title><meta name="description" content="同一观测对应多种合理动作时，机械臂如何生成连贯的动作序列？">
+<link rel="icon" href="/img/favicon.png"><link rel="stylesheet" href="/papers/assets/library.css">
+<script src="/papers/assets/library.js" defer></script></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap" aria-label="主导航"><a class="brand" href="/papers/"><i aria-hidden="true"></i>论文图书馆</a><a href="/">返回博客</a></nav></header>
+<main class="wrap reader" id="main">
+<nav class="breadcrumb" aria-label="当前位置"><a href="/papers/">全部馆藏</a><span aria-hidden="true">/</span><span>Diffusion Policy</span></nav>
+<header class="reader-head"><p class="kicker">RSS 2023 · 双语导读 · 入馆 <time datetime="2026-11-30">2026-11-30</time></p>
+<h1>扩散策略：通过动作扩散学习视觉运动策略</h1><p class="reader-english" lang="en">Diffusion Policy: Visuomotor Policy Learning via Action Diffusion</p><p class="authors">Cheng Chi, Siyuan Feng, Yilun Du, Zhenjia Xu, Eric Cousineau, Benjamin CM Burchfiel, Shuran Song</p><ul class="tags" aria-label="主题"><li>模仿学习</li><li>动作分块</li><li>扩散模型</li></ul>
+<div class="source-links"><a href="https://www.roboticsproceedings.org/rss19/p026.html">英文原文</a><a href="https://diffusion-policy.cs.columbia.edu/">项目演示</a><a href="https://github.com/real-stanford/diffusion_policy">代码</a><button class="bookmark" type="button" hidden data-save="diffusion-policy" aria-pressed="false" aria-label="加入想读：Diffusion Policy"><span aria-hidden="true">＋</span> <b>想读</b></button></div></header>
+<nav class="toc" aria-label="导读目录"><a href="#problem">如何发现问题</a><a href="#method">从问题推导方法</a><a href="#evidence">哪些实验支撑结论</a><a href="#idea">可验证的后续问题</a></nav>
+<fieldset class="view" hidden data-view><legend>阅读语言</legend><label><input type="radio" name="language" value="both" checked>中英对照</label><label><input type="radio" name="language" value="zh">中文</label><label><input type="radio" name="language" value="en">English</label></fieldset>
+<article aria-label="双语论文导读"><section class="reading-section" id="problem"><h2><span lang="zh-CN">如何发现问题</span><small lang="en">Finding the problem</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">示范里的同一个场景可能有多种正确解法，比如从物体两侧中的任一侧接近。如果直接用单输出回归拟合这些示范，两个有效动作模式之间的平均值可能失效。作者把这个现象归结为策略表达能力的问题。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">The same observation can admit several valid actions, such as approaching an object from either side. A single prediction trained by regression can average across those choices and land on an invalid action. This makes the representation of the policy itself a research problem.</p></div></div>
+<a class="citation" href="https://arxiv.org/html/2303.04137v4#S1">原文 §I、Fig. 1</a></section><section class="reading-section" id="method"><h2><span lang="zh-CN">从问题推导方法</span><small lang="en">Deriving the method</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">用视觉观测约束一段动作的生成过程，从噪声出发逐步去噪，使不同采样可以对应不同动作模式。执行时只采用计划的前几步，然后根据新观测重新生成。这一滚动时域设计让长动作段与闭环纠偏能够共存。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Condition the denoising of an entire action sequence on visual observations so that different samples can represent different action modes. Execute the first part of the sequence, then replan from fresh observations. This receding-horizon design combines coordinated motion with closed-loop corrections.</p></div></div>
+<a class="citation" href="https://arxiv.org/html/2303.04137v4#S2.SS3">原文 §II-C、Fig. 3</a></section><section class="reading-section" id="evidence"><h2><span lang="zh-CN">哪些实验支撑结论</span><small lang="en">What the evidence supports</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">作者在 4 个操作基准的 12 项任务上报告平均相对提升 46.9%，该数字应结合附录 B-B 的计算口径解读。§VI 的实机实验另展示了 Push-T 和翻杯等任务。作者也指出，多步去噪会增加推理成本，训练表现受示范覆盖影响。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Across 12 tasks from four benchmarks, the authors report a 46.9% average relative improvement, calculated as described in Appendix B-B. Separate hardware experiments include Push-T and mug flipping. The authors identify iterative inference cost and the quality of demonstrations as limitations.</p></div></div>
+<a class="citation" href="https://arxiv.org/html/2303.04137v4#S5">原文 §V、§VI、§VIII、附录 B-B</a></section><section class="reading-section" id="idea"><h2><span lang="zh-CN">可验证的后续问题</span><small lang="en">A testable follow-up</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">候选假设：只有当观测偏离原计划时，提前重规划才特别有价值。先用同一个 Push-T 检查点，在固定步长和基于物体位姿偏差触发两种策略之间比较，控制总推理预算，记录成功率、恢复时间和推理调用数。加入观测噪声对照，检查触发器是否误报。这个假设需要检索事件触发控制与自适应动作分块工作。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Hypothesis: early replanning is most valuable when execution drifts from the plan. With the same Push-T checkpoint, compare scheduled and pose-error-triggered replanning under a matched inference budget. Track success, recovery time, and inference calls, including an observation-noise control. Check related work on event-triggered control and adaptive action chunking before judging novelty.</p></div></div>
+</section></article>
+<p class="scope">以上为中英对照导读。论文全文请通过英文原文链接阅读。</p>
+<aside class="related"><h2>相关馆藏</h2><ul><li><a href="/papers/aloha-act/">ALOHA / ACT · 利用低成本硬件学习精细双臂操作</a></li></ul></aside></main>
+<footer class="site-footer"><div class="wrap"><a href="/">我的博客</a><span>机器人与机械臂 · 双语研究馆藏</span></div></footer>
+</body></html>
