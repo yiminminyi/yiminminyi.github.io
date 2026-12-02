@@ -2,9 +2,9 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>3D 导览 · 论文图书馆</title><meta name="description" content="在虚拟阅览室浏览机器人与机械臂的双语论文馆藏。">
 <link rel="icon" href="/img/favicon.png"><link rel="stylesheet" href="/papers/assets/library.css">
-<link rel="stylesheet" href="/papers/assets/tour.css">
-<script src="/papers/assets/tour.js" defer></script>
-<script src="/papers/assets/library.js" defer></script></head><body>
+<link rel="stylesheet" href="/papers/assets/tour.css?v=reading-room">
+<script src="/papers/assets/tour.js?v=reading-room" defer></script>
+<script src="/papers/assets/library.js" defer></script></head><body class="tour-page">
 <a class="skip" href="#main">跳到正文</a>
 <header class="masthead"><nav class="wrap" aria-label="主导航"><a class="brand" href="/papers/"><i aria-hidden="true"></i>论文图书馆</a><a href="/">返回博客</a></nav></header>
 <main class="wrap tour" id="main">
@@ -21,20 +21,26 @@
 <div class="tour-room">
 <div class="room-plane room-back"></div><div class="room-plane room-floor"></div><div class="room-plane room-ceiling"></div>
 <div class="room-plane room-side room-left"></div><div class="room-plane room-side room-right"></div>
-<div class="room-plane room-window"></div><div class="room-plane room-panel"></div>
+<div class="room-plane room-window"><i></i></div>
+<div class="room-plane room-panel"><div class="panel-grid"><i class="arm-base"></i><i class="arm-link arm-link-a"></i><i class="arm-link arm-link-b"></i><i class="arm-claw"></i></div></div>
+<div class="room-plane room-column column-left"></div><div class="room-plane room-column column-right"></div>
+<div class="room-plane room-sconce sconce-left"><i></i></div><div class="room-plane room-sconce sconce-right"><i></i></div>
+<div class="room-plane cabinet-aura"></div><div class="room-plane room-crown"></div>
 <div class="room-plane room-baseboard"></div><div class="room-plane room-runner"></div>
 <div class="room-plane cabinet-back"></div>
 <div class="room-plane cabinet-side cabinet-left"></div><div class="room-plane cabinet-side cabinet-right"></div>
 <div class="room-plane cabinet-top"></div><div class="room-plane cabinet-edge edge-top"></div>
+<div class="room-plane cabinet-light light-upper"></div><div class="room-plane cabinet-light light-lower"></div>
 <div class="room-plane cabinet-ledge ledge-upper"></div><div class="room-plane cabinet-edge edge-upper"></div>
 <div class="room-plane cabinet-ledge ledge-lower"></div><div class="room-plane cabinet-edge edge-lower"></div>
+<div class="room-plane cabinet-plinth"></div>
 <div class="room-plane cabinet-sign" data-shelf-sign lang="en">PAPER ARCHIVE</div>
 <div class="room-shelf-group" data-room-group="0" ><div class="room-book room-ink-0" style="--bx:-111px;--by:-51px">
-<button type="button" class="book-face" data-room-book="legato" data-room-x="-111" data-room-y="-51" tabindex="-1"><span>RSS 2026</span><strong>Legato</strong><i></i></button>
+<button type="button" class="book-face" data-room-book="legato" data-room-x="-111" data-room-y="-51" tabindex="-1"><span>RSS 2026</span><i></i><strong>Legato</strong></button>
 <div class="book-spine"></div><div class="book-pages"></div><div class="book-top"></div></div><div class="room-book room-ink-1" style="--bx:0px;--by:-51px">
-<button type="button" class="book-face" data-room-book="aloha-act" data-room-x="0" data-room-y="-51" tabindex="-1"><span>RSS 2023</span><strong>ALOHA / ACT</strong><i></i></button>
+<button type="button" class="book-face" data-room-book="aloha-act" data-room-x="0" data-room-y="-51" tabindex="-1"><span>RSS 2023</span><i></i><strong>ALOHA / ACT</strong></button>
 <div class="book-spine"></div><div class="book-pages"></div><div class="book-top"></div></div><div class="room-book room-ink-2" style="--bx:111px;--by:-51px">
-<button type="button" class="book-face" data-room-book="diffusion-policy" data-room-x="111" data-room-y="-51" tabindex="-1"><span>RSS 2023</span><strong>Diffusion Policy</strong><i></i></button>
+<button type="button" class="book-face" data-room-book="diffusion-policy" data-room-x="111" data-room-y="-51" tabindex="-1"><span>RSS 2023</span><i></i><strong>Diffusion Policy</strong></button>
 <div class="book-spine"></div><div class="book-pages"></div><div class="book-top"></div></div></div>
 </div></div>
 <div class="tour-vignette" aria-hidden="true"></div>
@@ -43,7 +49,7 @@
 </div>
 <div class="tour-controls" aria-label="移动与导览">
 <div class="tour-stops"><button type="button" data-tour-stop="entry">入口</button><button type="button" data-tour-stop="shelf">走到书架</button><button type="button" data-tour-stop="latest" >最近入馆</button></div>
-<div class="tour-dpad" aria-label="移动视角"><button type="button" data-move="left" aria-label="向左移动">←</button><button type="button" data-move="forward" aria-label="向前移动">↑</button><button type="button" data-move="back" aria-label="向后移动">↓</button><button type="button" data-move="right" aria-label="向右移动">→</button></div>
+<div class="tour-dpad" aria-label="移动视角"><button type="button" data-move="left" aria-label="向左移动">←</button><button type="button" data-move="forward" aria-label="向前移动">↑</button><button type="button" data-move="back" aria-label="向后移动">↓</button><button type="button" data-move="right" aria-label="向右移动">→</button><button type="button" data-immersive aria-pressed="false" hidden>沉浸模式</button></div>
 </div>
 <p class="tour-help" id="tour-help">拖动环顾，点书封查看论文。用方向按钮或键盘方向键移动。</p>
 </div>
@@ -51,9 +57,9 @@
 <section class="tour-index"><div class="tour-index-head"><h2>书架</h2><span>3 篇</span></div>
 
 <ul data-paper-group="0" >
-<li><button type="button" class="tour-paper" data-pick-paper="legato" aria-pressed="false"><strong>Legato</strong><span>学习动作分块流策略的原生续接</span></button>
-<a href="/papers/legato/" hidden data-paper-link="legato" data-venue="RSS 2026" data-title="学习动作分块流策略的原生续接" data-en="Learning Native Continuation for Action Chunking Flow Policies" data-summary="机械臂每次都能生成合理动作，为什么在两段动作交接时却会犹豫甚至反向？">阅读</a></li><li><button type="button" class="tour-paper" data-pick-paper="aloha-act" aria-pressed="false"><strong>ALOHA / ACT</strong><span>利用低成本硬件学习精细双臂操作</span></button>
-<a href="/papers/aloha-act/" hidden data-paper-link="aloha-act" data-venue="RSS 2023" data-title="利用低成本硬件学习精细双臂操作" data-en="Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware" data-summary="低成本双臂如何从少量示范学会开盖、插电池这类精细操作？">阅读</a></li><li><button type="button" class="tour-paper" data-pick-paper="diffusion-policy" aria-pressed="false"><strong>Diffusion Policy</strong><span>扩散策略：通过动作扩散学习视觉运动策略</span></button>
+<li><button type="button" class="tour-paper room-ink-0" data-pick-paper="legato" aria-pressed="false"><i aria-hidden="true"></i><span><strong>Legato</strong><span>学习动作分块流策略的原生续接</span></span></button>
+<a href="/papers/legato/" hidden data-paper-link="legato" data-venue="RSS 2026" data-title="学习动作分块流策略的原生续接" data-en="Learning Native Continuation for Action Chunking Flow Policies" data-summary="机械臂每次都能生成合理动作，为什么在两段动作交接时却会犹豫甚至反向？">阅读</a></li><li><button type="button" class="tour-paper room-ink-1" data-pick-paper="aloha-act" aria-pressed="false"><i aria-hidden="true"></i><span><strong>ALOHA / ACT</strong><span>利用低成本硬件学习精细双臂操作</span></span></button>
+<a href="/papers/aloha-act/" hidden data-paper-link="aloha-act" data-venue="RSS 2023" data-title="利用低成本硬件学习精细双臂操作" data-en="Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware" data-summary="低成本双臂如何从少量示范学会开盖、插电池这类精细操作？">阅读</a></li><li><button type="button" class="tour-paper room-ink-2" data-pick-paper="diffusion-policy" aria-pressed="false"><i aria-hidden="true"></i><span><strong>Diffusion Policy</strong><span>扩散策略：通过动作扩散学习视觉运动策略</span></span></button>
 <a href="/papers/diffusion-policy/" hidden data-paper-link="diffusion-policy" data-venue="RSS 2023" data-title="扩散策略：通过动作扩散学习视觉运动策略" data-en="Diffusion Policy: Visuomotor Policy Learning via Action Diffusion" data-summary="同一观测对应多种合理动作时，机械臂如何生成连贯的动作序列？">阅读</a></li></ul></section>
 <section class="tour-details" aria-label="选中论文" data-book-details hidden>
 <p data-detail-venue></p><h2 data-detail-title></h2><p lang="en" data-detail-en></p>

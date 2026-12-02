@@ -12,6 +12,7 @@
   const details = app.querySelector('[data-book-details]');
   const detailLink = details.querySelector('[data-detail-link]');
   const announcement = app.querySelector('[data-announcement]');
+  const immersive = app.querySelector('[data-immersive]');
   const controls = [...app.querySelectorAll('[data-tour-stop]')];
   const pages = [...app.querySelectorAll('[data-page-change]')];
   const roomGroups = [...app.querySelectorAll('[data-room-group]')];
@@ -171,6 +172,33 @@
     move(direction);
   });
   for (const button of app.querySelectorAll('[data-move]')) button.addEventListener('click', () => move(button.dataset.move));
+
+  const theater = document.createElement('dialog');
+  if (immersive && typeof theater.showModal === 'function') {
+    const marker = document.createComment('tour position');
+    app.before(marker);
+    theater.className = 'tour-dialog';
+    theater.setAttribute('aria-label', '沉浸导览');
+    document.body.append(theater);
+    immersive.hidden = false;
+    immersive.addEventListener('click', () => {
+      if (theater.open) {
+        theater.close();
+        return;
+      }
+      theater.append(app);
+      theater.showModal();
+      immersive.textContent = '退出沉浸';
+      immersive.setAttribute('aria-pressed', 'true');
+      immersive.focus({ preventScroll: true });
+    });
+    theater.addEventListener('close', () => {
+      marker.after(app);
+      immersive.textContent = '沉浸模式';
+      immersive.setAttribute('aria-pressed', 'false');
+      immersive.focus({ preventScroll: true });
+    });
+  }
 
   scene.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0) return;
