@@ -13,6 +13,7 @@
   const detailLink = details.querySelector('[data-detail-link]');
   const announcement = app.querySelector('[data-announcement]');
   const immersive = app.querySelector('[data-immersive]');
+  const joystick = scene.querySelector('[data-joystick]');
   const controls = [...app.querySelectorAll('[data-tour-stop]')];
   const pages = [...app.querySelectorAll('[data-page-change]')];
   const roomGroups = [...app.querySelectorAll('[data-room-group]')];
@@ -33,6 +34,9 @@
   let selected = null;
   let gesture = null;
   let ignoreClickUntil = 0;
+  let stick = null;
+  let walkingFrame = 0;
+  const walkingSpeed = 345;
 
   function draw() {
     const { x, y, z, yaw, pitch } = pose;
@@ -96,6 +100,7 @@
     const book = bookButtons.get(id);
     const paper = paperLinks.get(id);
     if (!book || !paper) return;
+    stopWalking();
     selected?.classList.remove('is-selected');
     selected = book.parentElement;
     selected.classList.add('is-selected');
@@ -116,6 +121,7 @@
 
   for (const button of controls) {
     button.addEventListener('click', () => {
+      stopWalking();
       const stop = button.dataset.tourStop;
       if (stop === 'latest') {
         showShelf(0);
@@ -141,6 +147,7 @@
     button.addEventListener('click', () => {
       const next = shelf + Number(button.dataset.pageChange);
       if (next < 0 || next >= roomGroups.length) return;
+      stopWalking();
       showShelf(next);
       label('shelf', '馆藏书架');
       go(atShelf);
@@ -148,17 +155,21 @@
     });
   }
 
+  function translated(across, forward) {
+    const angle = pose.yaw * Math.PI / 180;
+    return {
+      ...pose,
+      x: clamp(pose.x + across * Math.cos(angle) - forward * Math.sin(angle), -445, 445),
+      z: clamp(pose.z + across * Math.sin(angle) + forward * Math.cos(angle), 70, 725)
+    };
+  }
+
   function move(direction) {
     const step = 78;
-    const angle = pose.yaw * Math.PI / 180;
     const forward = direction === 'forward' ? -step : direction === 'back' ? step : 0;
     const across = direction === 'left' ? -step : direction === 'right' ? step : 0;
     label(null, '自由浏览');
-    go({
-      ...pose,
-      x: clamp(pose.x + forward * Math.sin(angle) + across * Math.cos(angle), -445, 445),
-      z: clamp(pose.z + forward * Math.cos(angle) - across * Math.sin(angle), 70, 725)
-    }, 180);
+    go(translated(across, forward), 180);
   }
 
   const directions = new Map([
@@ -166,12 +177,78 @@
     ['ArrowLeft', 'left'], ['a', 'left'], ['ArrowRight', 'right'], ['d', 'right']
   ]);
   scene.addEventListener('keydown', event => {
-    const direction = directions.get(event.key);
+    const direction = directions.get(event.key) || directions.get(event.key.toLowerCase());
     if (!direction || event.target !== scene || event.ctrlKey || event.metaKey || event.altKey) return;
     event.preventDefault();
-    move(direction);
+    if (!stick) move(direction);
   });
-  for (const button of app.querySelectorAll('[data-move]')) button.addEventListener('click', () => move(button.dataset.move));
+
+  function updateStick(event) {
+    const bounds = joystick.getBoundingClientRect();
+    const x = event.clientX - bounds.left - bounds.width / 2;
+    const y = event.clientY - bounds.top - bounds.height / 2;
+    const distance = Math.hypot(x, y);
+    const radius = bounds.width * .28;
+    const reach = Math.min(distance, radius);
+    const unitX = distance ? x / distance : 0;
+    const unitY = distance ? y / distance : 0;
+    joystick.style.setProperty('--stick-x', unitX * reach + 'px');
+    joystick.style.setProperty('--stick-y', unitY * reach + 'px');
+    const force = Math.max(0, (reach / radius - .12) / .88);
+    stick.x = unitX * force;
+    stick.y = unitY * force;
+    if (force && !walkingFrame) {
+      cancelAnimationFrame(frame);
+      label(null, '自由浏览');
+      stick.lastTime = performance.now();
+      walkingFrame = requestAnimationFrame(walk);
+    }
+  }
+
+  function walk(now) {
+    walkingFrame = 0;
+    if (!stick || (!stick.x && !stick.y)) return;
+    const distance = walkingSpeed * clamp((now - stick.lastTime) / 1000, 0, .05);
+    stick.lastTime = now;
+    pose = translated(stick.x * distance, stick.y * distance);
+    draw();
+    walkingFrame = requestAnimationFrame(walk);
+  }
+
+  function stopWalking() {
+    if (!stick) return;
+    const { id } = stick;
+    stick = null;
+    cancelAnimationFrame(walkingFrame);
+    walkingFrame = 0;
+    joystick.classList.remove('is-active');
+    joystick.style.setProperty('--stick-x', '0px');
+    joystick.style.setProperty('--stick-y', '0px');
+    if (joystick.hasPointerCapture(id)) joystick.releasePointerCapture(id);
+  }
+
+  joystick.addEventListener('pointerdown', event => {
+    if (stick || event.button !== 0) return;
+    event.preventDefault();
+    event.stopPropagation();
+    cancelAnimationFrame(frame);
+    stick = { id: event.pointerId, x: 0, y: 0, lastTime: 0 };
+    joystick.setPointerCapture(event.pointerId);
+    joystick.classList.add('is-active');
+    updateStick(event);
+  });
+  joystick.addEventListener('pointermove', event => {
+    if (stick?.id === event.pointerId) updateStick(event);
+  });
+  for (const eventName of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    joystick.addEventListener(eventName, event => {
+      if (stick?.id === event.pointerId) stopWalking();
+    });
+  }
+  window.addEventListener('blur', stopWalking);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopWalking();
+  });
 
   const theater = document.createElement('dialog');
   if (immersive && typeof theater.showModal === 'function') {
@@ -182,6 +259,7 @@
     document.body.append(theater);
     immersive.hidden = false;
     immersive.addEventListener('click', () => {
+      stopWalking();
       if (theater.open) {
         theater.close();
         return;
@@ -193,6 +271,7 @@
       immersive.focus({ preventScroll: true });
     });
     theater.addEventListener('close', () => {
+      stopWalking();
       marker.after(app);
       immersive.textContent = '沉浸模式';
       immersive.setAttribute('aria-pressed', 'false');
@@ -201,7 +280,7 @@
   }
 
   scene.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0) return;
+    if (gesture || event.button !== 0 || event.target.closest('[data-joystick]')) return;
     cancelAnimationFrame(frame);
     gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, yaw: pose.yaw, pitch: pose.pitch, moved: false };
   });

@@ -28,7 +28,7 @@
 }
 .tour-viewport.is-dragging { cursor: grabbing; }
 .tour-viewport:focus-visible { outline-offset: 4px; }
-.tour-camera, .tour-room, .room-shelf-group, .room-book {
+.tour-camera, .tour-room, .room-shelf-group, .room-book, .room-furniture {
   position: absolute; width: 0; height: 0; transform-style: preserve-3d;
 }
 .tour-camera { top: 50%; left: 50%; }
@@ -183,6 +183,89 @@
   color: #fff0cd; border: 3px double #d2b682; box-shadow: 1px 2px 8px #2c3019a3;
   font: 700 14px/1.35 Georgia,serif; letter-spacing: .19em;
 }
+.room-furniture { pointer-events: none; }
+.room-furniture i { position: absolute; display: block; }
+.room-plant { transform: translate3d(-346px, 0, -270px) rotateY(-8deg); }
+.reading-table { transform: translate3d(344px, 0, -268px) rotateY(-12deg); }
+.furniture-shadow {
+  height: 92px; top: 129px;
+  transform: translateZ(-1px) rotateX(90deg);
+  background: radial-gradient(ellipse,#161a12c4,transparent 68%);
+}
+.plant-shadow { width: 115px; left: -57px; }
+.table-shadow { width: 200px; left: -100px; }
+.plant-pot {
+  width: 58px; height: 48px; left: -29px; top: 126px; transform: translateZ(13px);
+  border: 2px solid #cfac73; border-radius: 7px 7px 21px 21px;
+  background: repeating-linear-gradient(90deg,#663f2d27 0 1px,transparent 1px 4px),
+    linear-gradient(90deg,#79503b,#af7755 38%,#78543e);
+  box-shadow: inset 0 -8px 12px #4e322657;
+}
+.plant-soil {
+  width: 58px; height: 42px; left: -29px; top: 107px;
+  transform: rotateX(90deg); border: 4px solid #bb9161; border-radius: 50%; background: #3b3023;
+}
+.plant-stem {
+  width: 6px; height: 95px; top: 40px; left: -3px;
+  border-radius: 3px; background: linear-gradient(90deg,#2d4832,#81945a);
+}
+.plant-leaf {
+  --leaf-turn: 0deg;
+  width: 43px; height: 23px; border: 1px solid #99ad6c;
+  border-radius: 84% 16% 74% 24%;
+  background: linear-gradient(149deg, #355946 0 46%, #91a676 47% 50%, #577d50 51%);
+  box-shadow: 1px 2px 5px #20342678;
+  transform: rotateY(var(--leaf-turn)) rotateZ(var(--leaf-angle));
+}
+.leaf-one { left: -42px; top: 59px; --leaf-angle: 36deg; }
+.leaf-two { left: -1px; top: 65px; --leaf-angle: -29deg; --leaf-turn: 27deg; }
+.leaf-three { left: -20px; top: 38px; --leaf-angle: -78deg; }
+.leaf-four { left: -39px; top: 88px; --leaf-angle: 24deg; --leaf-turn: 33deg; }
+.leaf-five { left: -1px; top: 94px; --leaf-angle: -8deg; }
+.table-leg {
+  width: 11px; height: 75px; top: 100px; background: linear-gradient(90deg,#3a2922,#825b3d,#5b3c2b);
+  border-bottom: 4px solid #b3915f; transform: translateZ(var(--leg-z));
+}
+.leg-one { left: -65px; --leg-z: 33px; }
+.leg-two { left: 54px; --leg-z: 33px; }
+.leg-three { left: -65px; --leg-z: -32px; }
+.leg-four { left: 54px; --leg-z: -32px; }
+.table-top {
+  width: 150px; height: 76px; left: -75px; top: 62px; transform: rotateX(90deg);
+  border: 2px solid #a98558;
+  background: repeating-linear-gradient(6deg,#4b2d222f 0 1px,transparent 1px 4px),linear-gradient(90deg,#805b42,#b18a60,#795238);
+  box-shadow: inset 0 0 12px #4f332b68;
+}
+.table-apron, .table-side { height: 16px; top: 100px; background: linear-gradient(#c3a16c,#80583b 30%,#4e3429 65%,#654632); }
+.table-apron { width: 150px; left: -75px; transform: translateZ(38px); }
+.table-side { width: 76px; left: 37px; transform: rotateY(90deg); }
+.open-book {
+  width: 62px; height: 40px; left: -52px; top: 77px;
+  transform: translateZ(12px) rotateX(90deg) rotateZ(-11deg);
+  border: 2px solid #89583d; border-radius: 3px; box-shadow: 2px 3px 4px #2b211b92;
+  background: linear-gradient(90deg,transparent 48%,#9d845b 49%,#b99d72 51%,transparent 53%),
+    repeating-linear-gradient(0deg,#e4d6b3 0 6px,#b9a78b 6px 7px);
+}
+.desk-lamp-base {
+  width: 41px; height: 36px; left: 19px; top: 81px;
+  transform: translateZ(-11px) rotateX(90deg);
+  border: 2px solid #edca89; border-radius: 50%; background: #876a43;
+}
+.desk-lamp-stem {
+  width: 6px; height: 58px; left: 36px; top: 42px;
+  transform: translateZ(-11px);
+  background: linear-gradient(90deg,#7a5a37,#d6ba7b 53%,#a68657);
+}
+.desk-lamp-shade {
+  width: 60px; height: 28px; left: 9px; top: 30px;
+  transform: translateZ(-11px); border: 2px solid #d1ae75; border-bottom: 4px solid #fff0bb;
+  border-radius: 21px 21px 4px 4px;
+  background: linear-gradient(125deg,#375447,#6c805d 48%,#354d41); box-shadow: 0 6px 17px #fbd08a70;
+}
+.desk-lamp-glow {
+  width: 95px; height: 51px; left: -7px; top: 74px; transform: translateZ(-4px) rotateX(90deg);
+  background: radial-gradient(ellipse,#ffe3a386,transparent 70%);
+}
 .room-book, .tour-paper {
   --book-color: #386957; --book-dark: #24483c; --book-foil: #efd5a0;
 }
@@ -238,10 +321,31 @@
   background: radial-gradient(ellipse at 50% 40%,transparent 39%,#14201934 75%,#101b17ad);
 }
 .tour-scene-label {
-  position: absolute; bottom: 13px; left: 14px; max-width: calc(100% - 28px); margin: 0;
+  position: absolute; top: 14px; left: 14px; max-width: calc(100% - 112px); margin: 0;
   border: 1px solid #b89e73; border-radius: 4px; background: #22342cec;
   padding: 5px 10px; color: #f6e9ce; font-size: .875rem; overflow-wrap: anywhere; pointer-events: none;
 }
+.tour-joystick {
+  position: absolute; z-index: 1; left: 17px; bottom: 17px; width: 106px; height: 106px;
+  border: 1px solid #d8b57e; border-radius: 50%; background: #1b2a24d9;
+  box-shadow: inset 0 0 0 6px #ead6a313, 0 4px 17px #13181085;
+  cursor: grab; touch-action: none; user-select: none;
+}
+.tour-joystick.is-active { cursor: grabbing; border-color: #ffe6b6; }
+.stick-guides, .stick-thumb { position: absolute; pointer-events: none; }
+.stick-guides {
+  inset: 14px; border: 1px solid #bca77965; border-radius: 50%;
+  background: linear-gradient(90deg,transparent 49%,#d4b78564 49% 51%,transparent 51%),
+    linear-gradient(0deg,transparent 49%,#d4b78564 49% 51%,transparent 51%);
+}
+.stick-thumb {
+  width: 44%; height: 44%; top: 28%; left: 28%; border-radius: 50%;
+  transform: translate(var(--stick-x, 0px),var(--stick-y, 0px));
+  border: 1px solid #ffe5b0; background: radial-gradient(circle at 40% 30%,#e6cc9d,#b29061 84%);
+  box-shadow: inset 0 0 0 4px #5844291f, 0 3px 9px #151910d9;
+  transition: transform .14s ease-out;
+}
+.tour-joystick.is-active .stick-thumb { transition: none; }
 .tour-map {
   position: absolute; right: 14px; top: 14px; width: 74px; height: 60px; pointer-events: none;
   border-radius: 6px; border: 1px solid #b5a17b; background: #21332ce8;
@@ -249,14 +353,13 @@
 .map-books { position: absolute; top: 10px; left: 20px; right: 20px; height: 5px; background: #d9b984; border-radius: 2px; }
 .map-position { position: absolute; width: 9px; height: 9px; border: 2px solid white; border-radius: 50%; background: #84c4a9; transform: translate(-50%,-50%); }
 .tour-controls { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 12px 12px 0; border-top: 1px solid #4b4c39; }
-.tour-stops, .tour-dpad { display: flex; flex-wrap: wrap; gap: 6px; }
+.tour-stops { display: flex; flex-wrap: wrap; gap: 6px; }
 .tour-controls button, .tour-pages button {
   min-height: 42px; padding: 5px 10px; background: #2d3b30; border: 1px solid #716b53;
   border-radius: 5px; color: #f1e7ce; font-size: .875rem; font-weight: 690;
 }
 .tour-controls button:hover, .tour-pages button:hover:not(:disabled) { background: #43533f; }
 .tour-controls button[aria-pressed=true] { background: #e4c18b; color: #272419; border-color: #edce98; }
-.tour-dpad button { min-width: 42px; font-size: 1rem; }
 .tour-help { padding: 0 12px; margin: 9px 0 11px; color: var(--room-muted); font-size: .875rem; }
 .tour-sidebar { display: grid; gap: 12px; min-width: 0; }
 .tour-index, .tour-details {
@@ -301,7 +404,11 @@
   .tour-head { align-items: start; flex-direction: column; gap: 4px; }
   .tour-viewport { height: 340px; }
   .tour-map { right: 9px; top: 9px; }
+  .tour-joystick { width: 86px; height: 86px; left: 10px; bottom: 10px; }
+}
+@media (max-width: 360px) {
+  .tour-joystick { width: 78px; height: 78px; left: 8px; bottom: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .room-book { transition: none; }
+  .room-book, .stick-thumb { transition: none; }
 }

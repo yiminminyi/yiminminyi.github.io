@@ -2,8 +2,8 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>3D 导览 · 论文图书馆</title><meta name="description" content="在虚拟阅览室浏览机器人与机械臂的双语论文馆藏。">
 <link rel="icon" href="/img/favicon.png"><link rel="stylesheet" href="/papers/assets/library.css">
-<link rel="stylesheet" href="/papers/assets/tour.css?v=reading-room">
-<script src="/papers/assets/tour.js?v=reading-room" defer></script>
+<link rel="stylesheet" href="/papers/assets/tour.css?v=joystick">
+<script src="/papers/assets/tour.js?v=joystick" defer></script>
 <script src="/papers/assets/library.js" defer></script></head><body class="tour-page">
 <a class="skip" href="#main">跳到正文</a>
 <header class="masthead"><nav class="wrap" aria-label="主导航"><a class="brand" href="/papers/"><i aria-hidden="true"></i>论文图书馆</a><a href="/">返回博客</a></nav></header>
@@ -35,6 +35,16 @@
 <div class="room-plane cabinet-ledge ledge-lower"></div><div class="room-plane cabinet-edge edge-lower"></div>
 <div class="room-plane cabinet-plinth"></div>
 <div class="room-plane cabinet-sign" data-shelf-sign lang="en">PAPER ARCHIVE</div>
+<div class="room-furniture room-plant">
+<i class="furniture-shadow plant-shadow"></i><i class="plant-pot"></i><i class="plant-soil"></i><i class="plant-stem"></i>
+<i class="plant-leaf leaf-one"></i><i class="plant-leaf leaf-two"></i><i class="plant-leaf leaf-three"></i><i class="plant-leaf leaf-four"></i><i class="plant-leaf leaf-five"></i>
+</div>
+<div class="room-furniture reading-table">
+<i class="furniture-shadow table-shadow"></i>
+<i class="table-leg leg-one"></i><i class="table-leg leg-two"></i><i class="table-leg leg-three"></i><i class="table-leg leg-four"></i>
+<i class="table-top"></i><i class="table-apron"></i><i class="table-side"></i>
+<i class="open-book"></i><i class="desk-lamp-base"></i><i class="desk-lamp-stem"></i><i class="desk-lamp-shade"></i><i class="desk-lamp-glow"></i>
+</div>
 <div class="room-shelf-group" data-room-group="0" ><div class="room-book room-ink-0" style="--bx:-111px;--by:-51px">
 <button type="button" class="book-face" data-room-book="legato" data-room-x="-111" data-room-y="-51" tabindex="-1"><span>RSS 2026</span><i></i><strong>Legato</strong></button>
 <div class="book-spine"></div><div class="book-pages"></div><div class="book-top"></div></div><div class="room-book room-ink-1" style="--bx:0px;--by:-51px">
@@ -46,12 +56,13 @@
 <div class="tour-vignette" aria-hidden="true"></div>
 <div class="tour-map" aria-hidden="true"><span class="map-books"></span><span class="map-position" data-map-position></span></div>
 <p class="tour-scene-label" data-view-label>入口</p>
+<div class="tour-joystick" data-joystick aria-hidden="true"><i class="stick-guides"></i><i class="stick-thumb" data-stick-thumb></i></div>
 </div>
 <div class="tour-controls" aria-label="移动与导览">
 <div class="tour-stops"><button type="button" data-tour-stop="entry">入口</button><button type="button" data-tour-stop="shelf">走到书架</button><button type="button" data-tour-stop="latest" >最近入馆</button></div>
-<div class="tour-dpad" aria-label="移动视角"><button type="button" data-move="left" aria-label="向左移动">←</button><button type="button" data-move="forward" aria-label="向前移动">↑</button><button type="button" data-move="back" aria-label="向后移动">↓</button><button type="button" data-move="right" aria-label="向右移动">→</button><button type="button" data-immersive aria-pressed="false" hidden>沉浸模式</button></div>
+<button type="button" data-immersive aria-pressed="false" hidden>沉浸模式</button>
 </div>
-<p class="tour-help" id="tour-help">拖动环顾，点书封查看论文。用方向按钮或键盘方向键移动。</p>
+<p class="tour-help" id="tour-help">拖动摇杆移动，拖动画面环顾，点书封查看论文。也可用键盘方向键或 WASD 移动。</p>
 </div>
 <aside class="tour-sidebar" aria-label="书架和论文信息">
 <section class="tour-index"><div class="tour-index-head"><h2>书架</h2><span>3 篇</span></div>
