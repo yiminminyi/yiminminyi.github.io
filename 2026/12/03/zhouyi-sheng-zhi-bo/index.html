@@ -1,0 +1,357 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>《周易》课堂笔记：「升之剥」为什么先读剥卦？ | 我的博客</title><meta name="author" content="yiming"><meta name="copyright" content="yiming"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="从六次筮算排出「升之剥」，理解三爻变时如何取辞，以及怎样把卦辞用于课堂案例。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="《周易》课堂笔记：「升之剥」为什么先读剥卦？">
+<meta property="og:url" content="https://yiminminyi.github.io/2026/12/03/zhouyi-sheng-zhi-bo/index.html">
+<meta property="og:site_name" content="我的博客">
+<meta property="og:description" content="从六次筮算排出「升之剥」，理解三爻变时如何取辞，以及怎样把卦辞用于课堂案例。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://yiminminyi.github.io/img/avatar.png">
+<meta property="article:published_time" content="2026-12-03T08:15:00.000Z">
+<meta property="article:modified_time" content="2026-12-03T08:16:22.496Z">
+<meta property="article:author" content="yiming">
+<meta property="article:tag" content="周易">
+<meta property="article:tag" content="课程笔记">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://yiminminyi.github.io/img/avatar.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "《周易》课堂笔记：「升之剥」为什么先读剥卦？",
+  "url": "https://yiminminyi.github.io/2026/12/03/zhouyi-sheng-zhi-bo/",
+  "image": "https://yiminminyi.github.io/img/avatar.png",
+  "datePublished": "2026-12-03T08:15:00.000Z",
+  "dateModified": "2026-12-03T08:16:22.496Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "yiming",
+      "url": "https://yiminminyi.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://yiminminyi.github.io/2026/12/03/zhouyi-sheng-zhi-bo/index.html"><link rel="stylesheet" href="/css/index.css?v=5.7.2"><link rel="stylesheet" href="/pluginsSrc/@fortawesome/fontawesome-free/css/all.min.css?v=7.3.1"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: '/pluginsSrc/@egjs/infinitegrid/dist/infinitegrid.min.js?v=4.13.1',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '《周易》课堂笔记：「升之剥」为什么先读剥卦？',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">2</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">4</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/papers/"><i class="fa-fw fas fa-book-open"></i><span> 论文图书馆</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-layer-group"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">我的博客</span></a><a class="nav-page-title" href="/"><span class="site-name">《周易》课堂笔记：「升之剥」为什么先读剥卦？</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/papers/"><i class="fa-fw fas fa-book-open"></i><span> 论文图书馆</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-layer-group"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> About</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">《周易》课堂笔记：「升之剥」为什么先读剥卦？</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-03T08:15:00.000Z" title="发表于 2026-12-03 16:15:00">2026-12-03</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-03T08:16:22.496Z" title="更新于 2026-12-03 16:16:22">2026-12-03</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">学习笔记</a></span></div><div class="meta-secondline"></div></div></div><article class="container post-content" id="article-container"><p>这次《周易》课的练习用一个日常问题来解卦：<strong>漏交了大作业，会不会扣分？</strong> 六次筮算得到「升之剥」。解读时为什么要先看剥卦，又为什么能从升卦想到向老师求助？</p>
+<p>课堂上的做法分三步：先按数字<strong>排卦</strong>，再依变爻<strong>取辞</strong>，最后把选出的卦辞放回所问的情境<strong>解读</strong>。前两步可以按规则复算，最后一步需要解释。</p>
+<span id="more"></span>
+
+<h2 id="一、从六个数字排出「升之剥」"><a href="#一、从六个数字排出「升之剥」" class="headerlink" title="一、从六个数字排出「升之剥」"></a>一、从六个数字排出「升之剥」</h2><p>六次筮算的结果从下往上是 <strong>8、9、9、8、8、6</strong>。按大衍筮法，数字决定每一爻的阴阳和是否变化。</p>
+<table>
+<thead>
+<tr>
+<th>数字</th>
+<th>名称</th>
+<th>本卦</th>
+<th>之卦</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>6</td>
+<td>老阴</td>
+<td>阴</td>
+<td>阳</td>
+</tr>
+<tr>
+<td>7</td>
+<td>少阳</td>
+<td>阳</td>
+<td>阳</td>
+</tr>
+<tr>
+<td>8</td>
+<td>少阴</td>
+<td>阴</td>
+<td>阴</td>
+</tr>
+<tr>
+<td>9</td>
+<td>老阳</td>
+<td>阳</td>
+<td>阴</td>
+</tr>
+</tbody></table>
+<p>只有 <strong>6 和 9</strong> 变。本例中，第二、第三爻的阳变阴，最上方第六爻的阴变阳，其他三爻保持不动。</p>
+<table>
+<thead>
+<tr>
+<th>自下而上的爻位</th>
+<th>初</th>
+<th>二</th>
+<th>三</th>
+<th>四</th>
+<th>五</th>
+<th>上</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>本卦 · 升</td>
+<td>阴</td>
+<td>阳</td>
+<td>阳</td>
+<td>阴</td>
+<td>阴</td>
+<td>阴</td>
+</tr>
+<tr>
+<td>之卦 · 剥</td>
+<td>阴</td>
+<td>阴</td>
+<td>阴</td>
+<td>阴</td>
+<td>阴</td>
+<td>阳</td>
+</tr>
+</tbody></table>
+<p>本卦下三爻为<strong>巽</strong>、上三爻为<strong>坤</strong>，是地风升 <strong>䷭</strong>。变后下三爻为<strong>坤</strong>、上三爻为<strong>艮</strong>，是山地剥 <strong>䷖</strong>。「升之剥」就是说，升卦经这三爻变化后成为剥卦。</p>
+<h2 id="二、三爻变，为什么要看两卦？"><a href="#二、三爻变，为什么要看两卦？" class="headerlink" title="二、三爻变，为什么要看两卦？"></a>二、三爻变，为什么要看两卦？</h2><p>朱熹《易学启蒙·考变占》按变爻的数量决定取辞。<strong>卦辞</strong>说的是一卦整体，<strong>爻辞</strong>对应其中某一爻。</p>
+<table>
+<thead>
+<tr>
+<th>变爻数</th>
+<th>取辞依据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>本卦卦辞</td>
+</tr>
+<tr>
+<td>1</td>
+<td>本卦变爻的爻辞</td>
+</tr>
+<tr>
+<td>2</td>
+<td>本卦两条变爻的爻辞，以上爻为主</td>
+</tr>
+<tr>
+<td>3</td>
+<td>本卦和之卦的卦辞，再定主次</td>
+</tr>
+<tr>
+<td>4</td>
+<td>之卦两条不变爻的爻辞，以下爻为主</td>
+</tr>
+<tr>
+<td>5</td>
+<td>之卦唯一不变爻的爻辞</td>
+</tr>
+<tr>
+<td>6</td>
+<td>乾、坤分别取「用九」「用六」，其他卦取之卦的卦辞</td>
+</tr>
+</tbody></table>
+<p>《易学启蒙》把本卦称为「贞」、之卦称为「悔」，三爻变时按排列分为「前十卦主贞，后十卦主悔」。《易学启蒙通释》解释，三个爻变、三个爻不变，各占一半，所以两卦的卦辞都要读。参见<a target="_blank" rel="noopener" href="https://www.shidianguji.com/book/NA00534/chapter/1m2s6izxhwzdn">朱熹《易学启蒙·考变占》</a>和<a target="_blank" rel="noopener" href="https://www.shidianguji.com/zh/book/SK0061/chapter/1l9qr24ok8562">胡方平《易学启蒙通释·考变占》</a>。</p>
+<p>课堂用<strong>初爻是否变动</strong>来区分这两组。六爻中任选三个来变，共有 20 种组合。初爻变时，只需在其余五爻中选两个，共 10 种，以本卦为主。初爻不变时，要在其余五爻中选三个，也是 10 种，以之卦为主。这种按初爻区分前后的读法也见于<a target="_blank" rel="noopener" href="https://upload.wikimedia.org/wikipedia/commons/d/d2/NAJDA-273-0111_%E7%94%B0%E9%96%93%E6%98%93%E5%AD%A61.pdf#page=65">钱澄之《田间易学》</a>。</p>
+<p>这次的初爻是 <strong>8</strong>，没有变化，所以按课堂采用的读法，<strong>主读剥卦，兼读升卦</strong>。</p>
+<h2 id="三、从剥卦读出失分风险"><a href="#三、从剥卦读出失分风险" class="headerlink" title="三、从剥卦读出失分风险"></a>三、从剥卦读出失分风险</h2><blockquote>
+<p>剥：不利有攸往。</p>
+</blockquote>
+<p>剥卦上艮为山、下坤为地，《象传》用「山附于地」来描述它。卦形是五阴在下、一阳在上，传统注解用阴渐长、阳渐消来理解「剥落」之象。「不利有攸往」在这次练习里读作处境不利，行动前宜先看清情况。参见<a target="_blank" rel="noopener" href="https://zh.wikisource.org/zh-hant/%E5%91%A8%E6%98%93%E9%9B%86%E8%A7%A3_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B705">《周易集解·剥》</a>。</p>
+<p>回到漏交作业这件事，「剥落」可类比为原本可以拿到的分数有损失风险。「不利有攸往」带来的实际提醒是先查课程规定，确认补交流程和期限。这是把卦辞放进具体情境后的解释。</p>
+<h2 id="四、从升卦想到补救"><a href="#四、从升卦想到补救" class="headerlink" title="四、从升卦想到补救"></a>四、从升卦想到补救</h2><blockquote>
+<p>升：元亨，用见大人，勿恤，南征吉。</p>
+</blockquote>
+<p>升卦上坤为地、下巽可取象为木。《象传》说「地中生木，升」，像草木从地下逐渐长出来。参见<a target="_blank" rel="noopener" href="https://ctext.org/book-of-changes/sheng/zh">《周易·升》</a>。</p>
+<table>
+<thead>
+<tr>
+<th>卦辞</th>
+<th>在作业案例里的理解</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>元亨</td>
+<td>有改善局面的可能</td>
+</tr>
+<tr>
+<td>用见大人</td>
+<td>可以向负责这门课的老师或助教询问补交办法</td>
+</tr>
+<tr>
+<td>勿恤</td>
+<td>不必过度焦虑，先处理眼前能做的事</td>
+</tr>
+<tr>
+<td>南征吉</td>
+<td>原文说向南行进吉利，课堂上引申为情况明确后可以行动</td>
+</tr>
+</tbody></table>
+<p>这里最直接的类比来自「用见大人，勿恤」。「大人」原指值得求见的人，老师或助教是这个案例中可以沟通的人。把两卦合起来看，剥卦提醒要正视失分风险，升卦提示还有可以尝试的补救办法。</p>
+<h2 id="五、哪些能复算，哪些是解释？"><a href="#五、哪些能复算，哪些是解释？" class="headerlink" title="五、哪些能复算，哪些是解释？"></a>五、哪些能复算，哪些是解释？</h2><p>从数字到阴阳，从变爻到「升之剥」，每一步都能复算。主读哪一卦，要说明所采用的取辞规则。到了「剥落＝可能失分」「大人＝老师或助教」这一层，就进入了结合情境的类比。</p>
+<p>这次课堂练习给出的行动思路是：<strong>先确认补交规定，再如实说明情况并询问能否补交。</strong> 是否可以补交、最终扣多少分，由课程规则和实际处理结果决定。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://yiminminyi.github.io">yiming</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://yiminminyi.github.io/2026/12/03/zhouyi-sheng-zhi-bo/">https://yiminminyi.github.io/2026/12/03/zhouyi-sheng-zhi-bo/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://yiminminyi.github.io" target="_blank">我的博客</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E5%91%A8%E6%98%93/">周易</a><a class="post-meta__tags" href="/tags/%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/">课程笔记</a></div><div class="post-share"><div class="social-share" data-image="/img/avatar.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="/pluginsSrc/butterfly-extsrc/sharejs/dist/css/share.min.css?v=1.1.6" media="print" onload="this.media='all'"><script src="/pluginsSrc/butterfly-extsrc/sharejs/dist/js/social-share.min.js?v=1.1.6" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/11/08/hello-blog/" title="你好，世界！我的博客开张了"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">你好，世界！我的博客开张了</div></div><div class="info-2"><div class="info-item-1">为什么想自建一个博客刷别人的博客时突然也想拥有一个自己的地方：不用被算法推送，不用忍受满屏广告，写完的内容只有一个地址，想怎么排版就怎么排版。 这个站点是用 Hexo 搭的，主题是 Butterfly。所有内容都是 Markdown 文件，写完之后一条命令就能生成静态网页。 以后这里会写什么 学习笔记、踩坑记录 代码片段与小工具 偶尔的生活随笔和照片  Markdown 示例看看排版效果如何：    功能 写法 效果    加粗 **文字** 文字   行内代码 `代码` hexo g   链接 [Hexo](https://hexo.io/zh-cn/) Hexo   123// 代码块长这样const hello = (name) =&gt; `你好，$&#123;name&#125;！`;console.log(hello(&#x27;世界&#x27;));   乾坤未定，你我皆是黑马。欢迎常来逛逛 🎉  </div></div></div></a></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">yiming</div><div class="author-info-description">记录学习、代码与生活</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">2</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">4</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/yiminminyi"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/yiminminyi" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">欢迎来我的小站逛逛～</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E4%BB%8E%E5%85%AD%E4%B8%AA%E6%95%B0%E5%AD%97%E6%8E%92%E5%87%BA%E3%80%8C%E5%8D%87%E4%B9%8B%E5%89%A5%E3%80%8D"><span class="toc-number">1.</span> <span class="toc-text">一、从六个数字排出「升之剥」</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E4%B8%89%E7%88%BB%E5%8F%98%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E7%9C%8B%E4%B8%A4%E5%8D%A6%EF%BC%9F"><span class="toc-number">2.</span> <span class="toc-text">二、三爻变，为什么要看两卦？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%BB%8E%E5%89%A5%E5%8D%A6%E8%AF%BB%E5%87%BA%E5%A4%B1%E5%88%86%E9%A3%8E%E9%99%A9"><span class="toc-number">3.</span> <span class="toc-text">三、从剥卦读出失分风险</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E4%BB%8E%E5%8D%87%E5%8D%A6%E6%83%B3%E5%88%B0%E8%A1%A5%E6%95%91"><span class="toc-number">4.</span> <span class="toc-text">四、从升卦想到补救</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E5%93%AA%E4%BA%9B%E8%83%BD%E5%A4%8D%E7%AE%97%EF%BC%8C%E5%93%AA%E4%BA%9B%E6%98%AF%E8%A7%A3%E9%87%8A%EF%BC%9F"><span class="toc-number">5.</span> <span class="toc-text">五、哪些能复算，哪些是解释？</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/03/zhouyi-sheng-zhi-bo/" title="《周易》课堂笔记：「升之剥」为什么先读剥卦？">《周易》课堂笔记：「升之剥」为什么先读剥卦？</a><time datetime="2026-12-03T08:15:00.000Z" title="发表于 2026-12-03 16:15:00">2026-12-03</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/08/hello-blog/" title="你好，世界！我的博客开张了">你好，世界！我的博客开张了</a><time datetime="2026-11-08T10:30:00.000Z" title="发表于 2026-11-08 18:30:00">2026-11-08</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By yiming</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.2</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.2"></script><script src="/js/main.js?v=5.7.2"></script><div class="js-pjax"></div></div></body></html>
