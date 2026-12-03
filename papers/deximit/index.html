@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从单目人类视频学习双臂灵巧操作 · 论文图书馆</title><meta name="description" content="单目视频里看得到人的动作，怎样判断哪些片段能转成机器人可执行的示范？">
+<link rel="icon" href="/img/favicon.png"><link rel="stylesheet" href="/papers/assets/library.css">
+
+
+<script src="/papers/assets/library.js" defer></script></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap" aria-label="主导航"><a class="brand" href="/papers/"><i aria-hidden="true"></i>论文图书馆</a><a href="/">返回博客</a></nav></header>
+<main class="wrap reader" id="main">
+<nav class="breadcrumb" aria-label="当前位置"><a href="/papers/">全部馆藏</a><span aria-hidden="true">/</span><span>DexImit</span></nav>
+<header class="reader-head"><p class="kicker">RSS 2026 · 双语导读 · 入馆 <time datetime="2026-12-03">2026-12-03</time></p>
+<h1>从单目人类视频学习双臂灵巧操作</h1><p class="reader-english" lang="en">DexImit: Learning Bimanual Dexterous Manipulation from Monocular Human Videos</p><p class="authors">Juncheng Mu, Sizhe Yang, Yiming Bao, Hojin Bae, Tianming Wei, Linning Xu, Boyi Li, Huazhe Xu, Jiangmiao Pang</p><ul class="tags" aria-label="主题"><li>双臂操作</li><li>模仿学习</li><li>视频示范</li></ul>
+<div class="source-links"><a href="https://www.roboticsproceedings.org/rss22/p003.html">英文原文</a><a href="https://arxiv.org/html/2602.10105v1">作者版全文（CC BY 4.0）</a><a href="https://mujc2021.github.io/deximit/">项目演示</a><a href="https://github.com/mujc2021/DexImit-Open">代码</a><button class="bookmark" type="button" hidden data-save="deximit" aria-pressed="false" aria-label="加入想读：DexImit"><span aria-hidden="true">＋</span> <b>想读</b></button></div></header>
+<nav class="toc" aria-label="导读目录"><a href="#problem">如何发现问题</a><a href="#method">从问题推导方法</a><a href="#evidence">实验支持什么</a><a href="#idea">可验证的后续问题</a></nav>
+<fieldset class="view" hidden data-view><legend>阅读语言</legend><label><input type="radio" name="language" value="both" checked>中英对照</label><label><input type="radio" name="language" value="zh">中文</label><label><input type="radio" name="language" value="en">English</label></fieldset>
+<article aria-label="双语论文导读"><section class="reading-section" id="problem"><h2><span lang="zh-CN">如何发现问题</span><small lang="en">Finding the problem</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">ALOHA/ACT 用遥操作直接采集机器人能执行的动作。DexImit 把问题往数据源推进一步：普通人类视频很容易获取，但缺少准确的深度和尺度，手指还可能在接触时挡住物体。即使复原了人手动作，机器人手的关节和抓取空间也不同。作者把问题界定为如何把视频里的手物交互转成物理上可执行的机器人轨迹。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">ALOHA/ACT collects robot actions directly through teleoperation. DexImit asks whether ordinary human videos can supply demonstrations. A single camera leaves depth and scale uncertain, and hands can occlude objects during contact. Recovered human motions must also fit a different robot hand. The resulting problem is to turn observed interactions into physically executable robot trajectories.</p></div></div>
+<a class="citation" href="https://arxiv.org/html/2602.10105v1#S1">DexImit §I</a></section><section class="reading-section" id="method"><h2><span lang="zh-CN">从问题推导方法</span><small lang="en">Deriving the method</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">系统先重建手与物体随时间变化的三维状态，然后把连续视频拆成可排序的子任务。它按物体和子任务合成稳定抓取，并在关键帧之间规划运动。最后，对物体尺度、物体和相机位姿及视觉观测做数据增强，用生成的示范训练策略。这个设计把容易抖动的逐帧估计转成规划器可以使用的约束。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">The pipeline reconstructs time-varying 3D hand and object states, splits the video into schedulable subtasks, and synthesizes stable grasps and motions between keyframes. It then augments object scale, object and camera pose, and visual observations before training a policy. The design converts noisy frame-level estimates into constraints a planner can use.</p></div></div>
+<a class="citation" href="https://arxiv.org/html/2602.10105v1#S3">DexImit §III</a></section><section class="reading-section" id="evidence"><h2><span lang="zh-CN">实验支持什么</span><small lang="en">What the evidence supports</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">在表 II 的仿真策略评估中，单段视频经增强生成 100 条示范，训练 DP3 后，双臂叠六杯的成功率为 52%。论文另有四项实机迁移任务，叠六杯不在其中。图 3 显示，随手拍的视频在任务变长、遮挡增多时，可用数据比例下降。作者也指出，串联模块可能累积误差，当前方法不支持复杂的手内操作。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">In the Table II simulation protocol, one input video is augmented into 100 demonstrations to train DP3. The resulting policy succeeds on six-cup stacking in 52% of trials. Four separate hardware transfer tasks are evaluated; six-cup stacking is outside that set. Figure 3 reports reduced usability for casual videos on more complex tasks. The authors also identify error propagation and the absence of complex in-hand manipulation support.</p></div></div>
+<a class="citation" href="https://arxiv.org/html/2602.10105v1#S4.SS2">DexImit §IV-A/B/D、§V，图 3、表 II</a></section><section class="reading-section" id="idea"><h2><span lang="zh-CN">可验证的后续问题</span><small lang="en">A testable follow-up</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">候选假设：遮挡落在接触建立或释放附近，比同样长度的自由运动遮挡更容易让轨迹不可用。先选一批杯子抓放视频，在相同前景遮挡面积和帧数下比较接触窗口、自由运动窗口和无遮拦三种条件。固定重建与规划方法，测示范可用率和接触时刻误差。若差异稳定，再在相同保留率下比较按整段平均置信度筛选、按接触关键帧筛选，记录保留下来的困难样本比例。主要风险是接触时刻标注偏差，以及过滤把困难示范集中丢掉。新颖性仍需调研。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Hypothesis: occluding contact onset or release hurts more than an equal-length occlusion during free motion. Mask cup pick-and-place videos with matched area and frame counts in contact and free-motion windows, and include unmasked controls. Hold reconstruction and planning fixed. Measure demonstration usability and contact timing error. If the gap is reliable, compare whole-clip and contact-keyframe confidence filters at equal retention, checking how many difficult examples survive. Risks include contact annotation bias and preferential rejection of difficult demonstrations. Novelty remains unverified.</p></div></div>
+</section></article>
+<p class="scope">以上为中英对照导读。论文全文请通过英文原文链接阅读。</p>
+<aside class="related"><h2>相关馆藏</h2><ul><li><a href="/papers/aloha-act/">ALOHA / ACT · 利用低成本硬件学习精细双臂操作</a></li><li><a href="/papers/diffusion-policy/">Diffusion Policy · 扩散策略：通过动作扩散学习视觉运动策略</a></li></ul></aside></main>
+<footer class="site-footer"><div class="wrap"><a href="/">我的博客</a><span>机器人与机械臂 · 双语研究馆藏</span></div></footer>
+</body></html>
