@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WireCraft：工业线缆装配的仿真基准 · 论文图书馆</title><meta name="description" content="插头到达插座附近，不代表能插进去。WireCraft 把这一差距变成可单独测量的指标，再用真机实验证明不同演示组合会改变这个差距。">
+<link rel="icon" href="/img/favicon.png"><link rel="stylesheet" href="/papers/assets/library.css">
+
+
+<script src="/papers/assets/library.js" defer></script></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap" aria-label="主导航"><a class="brand" href="/papers/"><i aria-hidden="true"></i>论文图书馆</a><a href="/">返回博客</a></nav></header>
+<main class="wrap reader" id="main">
+<nav class="breadcrumb" aria-label="当前位置"><a href="/papers/">全部馆藏</a><span aria-hidden="true">/</span><span>WireCraft</span></nav>
+<header class="reader-head"><p class="kicker">CoRL 2026 · Spotlight · 双语导读 · 入馆 <time datetime="2026-12-05">2026-12-05</time></p>
+<h1>WireCraft：工业线缆装配的仿真基准</h1><p class="reader-english" lang="en">WireCraft: A Simulation Benchmark for Industrial DLO Manipulation</p><p class="authors">Chongyu Zhu, Ramy ElMallah, Hyegang Kim, Zachary Tang, Jiachen Rao, Artem Arutyunov, Seungyeon Ha, Chi-Guhn Lee</p><ul class="tags" aria-label="主题"><li>工业装配</li><li>柔性线缆</li><li>模仿学习</li><li>仿真到现实</li></ul>
+<div class="source-links"><a href="https://arxiv.org/abs/2606.18097">英文原文</a><a href="https://chongyuzhu.com/wirecraft/">作者项目页</a><a href="https://github.com/DORLR/WireCraft">开源代码</a><button class="bookmark" type="button" hidden data-save="wirecraft" aria-pressed="false" aria-label="加入想读：WireCraft"><span aria-hidden="true">＋</span> <b>想读</b></button></div></header>
+<nav class="toc" aria-label="导读目录"><a href="#problem">为什么线缆不是一个普通的抓取物</a><a href="#method">用同一套接口比较装配策略</a><a href="#evidence">到得更准，不一定插得更多</a><a href="#idea">先用固定样本量检验对齐片段</a></nav>
+<fieldset class="view" hidden data-view><legend>阅读语言</legend><label><input type="radio" name="language" value="both" checked>中英对照</label><label><input type="radio" name="language" value="zh">中文</label><label><input type="radio" name="language" value="en">English</label></fieldset>
+<article aria-label="双语论文导读"><section class="reading-section" id="problem"><h2><span lang="zh-CN">为什么线缆不是一个普通的抓取物</span><small lang="en">Why grasping a cable is not enough</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">夹爪移动的是一个端点，细长线缆的其余部分却会被夹具和台面拖着改变形状。把插头送到插座前，是几何位置问题；能不能推进去，还取决于抓取姿态、方向和接触。把两步只记成一次成败，会掩盖策略卡在哪里。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">A gripper can move one end of a cable while the fixture and table reshape the rest. Getting the connector to the socket neighborhood is a different problem from aligning it under contact. A single pass/fail label can conceal where a policy is getting stuck.</p></div></div>
+</section><section class="reading-section" id="method"><h2><span lang="zh-CN">用同一套接口比较装配策略</span><small lang="en">A common testbed for distinct assembly skills</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">WireCraft 把插接、穿线卡和压入线槽做成三个可配置的任务。仿真提供关节串联和有限元两种线缆模型；前者便于高吞吐采样，后者提供另一种形变建模方式，但两者不等于校准过的真实线缆。脚本、仿真强化学习和真机遥操作可产生不同来源的轨迹。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">WireCraft turns connector insertion, clip routing, and channel seating into three configurable tasks. It supports an articulated model for fast sampling and an alternative finite-element model for deformation, neither of which is calibrated to the physical cable. Scripted control, simulated RL, and physical teleoperation provide distinct demonstration sources.</p></div></div>
+</section><section class="reading-section" id="evidence"><h2><span lang="zh-CN">到得更准，不一定插得更多</span><small lang="en">More reaches do not imply more insertions</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">论文第 6 节图 5 的以太网式插接任务中，UR5 上的 ACT 仅用真机演示训练时，插入成功率为 15%；加入脚本及强化学习两种仿真轨迹后为 80%。每种组合各测试 20 次。只加强化学习轨迹时，到达率反而更高（95% 对 85%），插入率却更低（65% 对 80%）。数据来源和数据量同时改变，不能把收益单独归因于多样性，也不能推断纯仿真能零样本迁移。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">In Section 6, Figure 5, ACT on a physical UR5 inserted an Ethernet-style connector in 15% of trials using real demonstrations alone and in 80% after adding both scripted and RL simulation trajectories. Each mixture had 20 trials. Adding only RL trajectories reached more often than adding both sources (95% versus 85%) but inserted less often (65% versus 80%). Source diversity and dataset size changed together; this does not establish a diversity-only effect or zero-shot transfer.</p></div></div>
+<a class="citation" href="https://arxiv.org/html/2606.18097v3#S6">论文 §6，图 5 / Paper §6, Fig. 5</a></section><section class="reading-section" id="idea"><h2><span lang="zh-CN">先用固定样本量检验对齐片段</span><small lang="en">Test alignment segments at a fixed data budget</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">待检验假设：在演示总量相同的情况下，增加临近插座的方向变化，比均匀采样更能改善对齐。3–4 小时先做离线预筛：选一个插头、抽取少量兼容轨迹，按完整轨迹划分训练和验证。用同样的轻量预测器比较均匀采样和对齐片段加权，报告末段角度误差与普通接近阶段误差。若后续有可用仿真，再比较固定种子下的插入率及到达后插入率。离线误差不是闭环成功率，状态字段依赖和样本太少是主要风险。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Hypothesis: at a fixed demonstration budget, emphasizing directional variation near the socket improves late-stage alignment more than uniform sampling. For a three-to-four-hour offline pilot, select one connector, sample a small set of compatible trajectories, and split by whole trajectory. Compare uniform sampling and segment weighting with the same lightweight predictor, reporting angular error near insertion and error on ordinary approaches. If simulation is available later, measure insertion and insertion conditional on reaching under fixed seeds. Offline error is not closed-loop success; limited data and reliance on state fields are key risks.</p></div></div>
+</section></article>
+<p class="scope">以上为中英对照导读。论文全文请通过英文原文链接阅读。</p>
+<aside class="related"><h2>相关馆藏</h2><ul><li><a href="/papers/deximit/">DexImit · 从单目人类视频学习双臂灵巧操作</a></li><li><a href="/papers/aloha-act/">ALOHA / ACT · 利用低成本硬件学习精细双臂操作</a></li><li><a href="/papers/diffusion-policy/">Diffusion Policy · 扩散策略：通过动作扩散学习视觉运动策略</a></li></ul></aside></main>
+<footer class="site-footer"><div class="wrap"><a href="/">我的博客</a><span>机器人与机械臂 · 双语研究馆藏</span></div></footer>
+</body></html>
