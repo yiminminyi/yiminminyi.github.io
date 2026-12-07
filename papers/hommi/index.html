@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HoMMI：机器人学习看哪里，而不是照抄人的头部动作 · 论文图书馆</title><meta name="description" content="人和机器人的眼睛高度、颈部自由度都不同。HoMMI 把示范中的头部动作换成空间里的注视目标，再让机器人决定怎样看、怎样伸手。">
+<link rel="icon" href="/img/favicon.png"><link rel="stylesheet" href="/papers/assets/library.css">
+
+
+<script src="/papers/assets/library.js" defer></script></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap" aria-label="主导航"><a class="brand" href="/papers/"><i aria-hidden="true"></i>论文图书馆</a><a href="/">返回博客</a></nav></header>
+<main class="wrap reader" id="main">
+<nav class="breadcrumb" aria-label="当前位置"><a href="/papers/">全部馆藏</a><span aria-hidden="true">/</span><span>HoMMI</span></nav>
+<header class="reader-head"><p class="kicker">RSS 2026 · 双语导读 · 入馆 <time datetime="2026-12-07">2026-12-07</time></p>
+<h1>HoMMI：机器人学习看哪里，而不是照抄人的头部动作</h1><p class="reader-english" lang="en">HoMMI: Learning Whole-Body Mobile Manipulation from Human Demonstrations</p><p class="authors">Xiaomeng Xu, Jisang Park, Han Zhang, Eric Cousineau, Aditya Bhat, Jose Barreiros, Dian Wang, Jeannette Bohg, Shuran Song</p><ul class="tags" aria-label="主题"><li>移动操作</li><li>主动感知</li><li>模仿学习</li><li>双臂操作</li></ul>
+<div class="source-links"><a href="https://www.roboticsproceedings.org/rss22/p205.html">英文原文</a><a href="https://arxiv.org/abs/2603.03243">可读全文</a><a href="https://hommi-robot.github.io/">作者项目页</a><a href="https://github.com/xxm19/hommi">开源代码</a><button class="bookmark" type="button" hidden data-save="hommi" aria-pressed="false" aria-label="加入想读：HoMMI"><span aria-hidden="true">＋</span> <b>想读</b></button></div></header>
+<nav class="toc" aria-label="导读目录"><a href="#problem">会抓取，也得先看见目标</a><a href="#method">把人的视线转成机器人能执行的目标</a><a href="#evidence">搬箱子时，能主动看比固定镜头更有用</a><a href="#idea">先做一个不需要机器人的可见性对照</a></nav>
+<fieldset class="view" hidden data-view><legend>阅读语言</legend><label><input type="radio" name="language" value="both" checked>中英对照</label><label><input type="radio" name="language" value="zh">中文</label><label><input type="radio" name="language" value="en">English</label></fieldset>
+<article aria-label="双语论文导读"><section class="reading-section" id="problem"><h2><span lang="zh-CN">会抓取，也得先看见目标</span><small lang="en">A robot cannot grasp what it has not found</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">桌面抓取可以一直盯着手边，搬箱子却要先找推车，再移动和对准。手腕相机看得清接触处，却未必看得见推车。人的头戴相机补了全局视角，但人的视线高度和颈部运动范围不等于机器人的，直接模仿头部轨迹可能让机器人看错地方。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">A wrist camera can resolve contact, but it may not see the trolley a mobile robot needs to find before placing a box. Human head-mounted footage adds context, yet the human and robot do not share the same camera height or neck motion. Copying head trajectories can therefore point the robot at the wrong place.</p></div></div>
+</section><section class="reading-section" id="method"><h2><span lang="zh-CN">把人的视线转成机器人能执行的目标</span><small lang="en">Transfer the target of gaze, not the human pose</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">作者用手持夹具和头戴感知采集人类示范，不用机器人遥操作记录。系统用三维几何处理第一视角观察，降低手臂外观和视点差异的影响，同时保留腕部画面补足手边细节。策略输出双手轨迹及三维注视点；全身控制器再按机器人自身限制协调底盘、躯干、手臂和颈部。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Human demonstrations use handheld grippers and egocentric sensing rather than robot teleoperation. The system represents the egocentric view geometrically to reduce appearance and viewpoint mismatch, keeping wrist views for local detail. The policy predicts hand trajectories and a 3D look-at point; the robot&#39;s controller coordinates its base, torso, arms, and neck under its own constraints.</p></div></div>
+</section><section class="reading-section" id="evidence"><h2><span lang="zh-CN">搬箱子时，能主动看比固定镜头更有用</span><small lang="en">Active gaze helped in the box-delivery test</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">论文第 VII-B 节的真机搬箱任务有 20 次试验：5 个推车位置和 4 种底盘初始状态。把箱子放上推车算成功。完整系统成功率为 85%，固定颈部的基线为 55%，只用手腕视角为 15%。这支持主动观察和全局视角对这项任务有用，但测试范围有限；论文也指出，短时观察历史可能限制出错后的恢复。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Section VII-B evaluates box delivery on hardware across 20 rollouts: five trolley locations and four starting base states. Success means placing the box onto the trolley. The full system achieved 85%, the fixed-neck baseline 55%, and the wrist-only baseline 15%. This supports active gaze and wider context on this task, not unrestricted generalization. The authors also note that short observation histories can limit recovery.</p></div></div>
+<a class="citation" href="https://arxiv.org/html/2603.03243v2#S7.SS2">论文 §VII-B、图 8；局限见 §IX / Section VII-B, Fig. 8; limitations in Section IX</a></section><section class="reading-section" id="idea"><h2><span lang="zh-CN">先做一个不需要机器人的可见性对照</span><small lang="en">Start with an offline visibility comparison</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">待检验假设：相机高度变化时，用同一个三维注视点算视角，比复制原俯仰角更能把目标留在视野内。用 Python 合成一组目标位置，固定水平距离、视场角和颈部角度上限，逐档改变相机高度及目标高度。比较两种方法的目标入镜率、画面中心偏差以及需要越过角度限制的比例。这可以先用 3–4 小时验证几何假设，不用真机或训练模型；它假定目标位置已知，不复现实际感知、遮挡或任务成功率。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Hypothesis: when camera height changes, pointing to the same 3D target keeps it in view better than copying pitch. In a three-to-four-hour Python pilot, synthesize target locations and vary camera and target heights while holding distance, field of view, and neck limits constant. Compare in-frame rate, distance from the image center, and the fraction of commands outside joint limits. This tests geometry without a robot or policy training. It assumes known targets and does not reproduce perception, occlusion, or task success.</p></div></div>
+</section></article>
+<p class="scope">以上为中英对照导读。论文全文请通过英文原文链接阅读。</p>
+<aside class="related"><h2>相关馆藏</h2><ul><li><a href="/papers/roboreel/">RoboReel · RoboReel：机器人从人类视频学操作，哪些画面最有用？</a></li><li><a href="/papers/wirecraft/">WireCraft · WireCraft：工业线缆装配的仿真基准</a></li><li><a href="/papers/deximit/">DexImit · 从单目人类视频学习双臂灵巧操作</a></li></ul></aside></main>
+<footer class="site-footer"><div class="wrap"><a href="/">我的博客</a><span>机器人与机械臂 · 双语研究馆藏</span></div></footer>
+</body></html>
