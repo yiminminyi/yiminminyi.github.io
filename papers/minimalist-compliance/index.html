@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>极简柔顺控制：不用腕部力传感器，机械臂如何感知接触？ · 论文图书馆</title><meta name="description" content="电机电流变了，不等于末端一定碰到了东西。这篇论文把电机信号与机器人几何结合，估计外力，再用它微调上层策略给出的位置目标。">
+<link rel="icon" href="/img/favicon.png"><link rel="stylesheet" href="/papers/assets/library.css">
+
+
+<script src="/papers/assets/library.js" defer></script></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap" aria-label="主导航"><a class="brand" href="/papers/"><i aria-hidden="true"></i>论文图书馆</a><a href="/">返回博客</a></nav></header>
+<main class="wrap reader" id="main">
+<nav class="breadcrumb" aria-label="当前位置"><a href="/papers/">全部馆藏</a><span aria-hidden="true">/</span><span>Minimalist Compliance</span></nav>
+<header class="reader-head"><p class="kicker">RSS 2026 · 双语导读 · 入馆 <time datetime="2026-12-08">2026-12-08</time></p>
+<h1>极简柔顺控制：不用腕部力传感器，机械臂如何感知接触？</h1><p class="reader-english" lang="en">Minimalist Compliance Control</p><p class="authors">Haochen Shi, Songbo Hu, Yifan Hou, Weizhuo Wang, Karen Liu, Shuran Song</p><ul class="tags" aria-label="主题"><li>机械臂控制</li><li>接触操作</li><li>柔顺控制</li><li>工业装配</li></ul>
+<div class="source-links"><a href="https://www.roboticsproceedings.org/rss22/p123.html">英文原文</a><a href="https://arxiv.org/html/2603.00913">可读全文</a><a href="https://minimalist-compliance-control.github.io/">作者项目页</a><a href="https://github.com/real-stanford/minimalist_compliance_control">开源代码</a><button class="bookmark" type="button" hidden data-save="minimalist-compliance" aria-pressed="false" aria-label="加入想读：Minimalist Compliance"><span aria-hidden="true">＋</span> <b>想读</b></button></div></header>
+<nav class="toc" aria-label="导读目录"><a href="#problem">轨迹画对了，碰上去也可能出错</a><a href="#method">从电机负载估计受力，再调整位置</a><a href="#evidence">摆放任务提升，但估力有条件</a><a href="#idea">先找估力什么时候不可信</a></nav>
+<fieldset class="view" hidden data-view><legend>阅读语言</legend><label><input type="radio" name="language" value="both" checked>中英对照</label><label><input type="radio" name="language" value="zh">中文</label><label><input type="radio" name="language" value="en">English</label></fieldset>
+<article aria-label="双语论文导读"><section class="reading-section" id="problem"><h2><span lang="zh-CN">轨迹画对了，碰上去也可能出错</span><small lang="en">A correct path can still make poor contact</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">白板的位置估错几毫米，纯位置控制可能让笔悬空，也可能让笔压得太紧。上层模型能给出画什么、沿哪条线走，但接触瞬间的误差往往要靠低层及时修正。给每台设备加力传感器有成本，作者因此问：已有的电机信号够不够用？</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">A few millimeters of whiteboard localization error can leave the marker in midair or make it press too hard. A high-level model can draw the intended path, but the low-level controller must respond to errors during contact. The paper asks whether existing actuator signals can provide enough feedback without adding a wrist force sensor.</p></div></div>
+</section><section class="reading-section" id="method"><h2><span lang="zh-CN">从电机负载估计受力，再调整位置</span><small lang="en">Estimate load, then adapt the position command</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">系统把已标定的电机电流或 PWM 信号转换成力矩估计，再用雅可比矩阵把关节上的负载关联到任务空间。估计的外力进入虚拟弹簧、质量和阻尼模型，接触时修正位置参考。无需为这层控制训练模型；无腕部力传感器也不等于免标定。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">The controller estimates motor torque from calibrated current or PWM signals, then uses the Jacobian to relate joint load to task-space forces. A virtual spring, mass, and damper turn the estimated force into a position adjustment. This low-level controller requires no model training, but omitting a wrist force sensor does not remove calibration.</p></div></div>
+</section><section class="reading-section" id="evidence"><h2><span lang="zh-CN">摆放任务提升，但估力有条件</span><small lang="en">Placement improved, with limits on force estimation</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">§IV-D 的真机实验用铲子把鸡蛋放到面包上：柔顺设置成功 16/20 次，位置控制基线成功 8/20 次。两者使用同一批 200 段示范，但各自学习的动作目标不同，这是两套系统配置的对比。§IV-B 用独立力传感器核对三轴推力，ARX 机械臂报告平均绝对误差 1.05 N。雅可比接近病态时估力可出现尖峰，自锁执行器及显著静摩擦也未覆盖。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">In Section IV-D&#39;s hardware experiment, placing an egg on bread with a spatula succeeded in 16 of 20 trials with compliance and 8 of 20 with position control. Both used the same 200 demonstrations, but their learned action targets differed, so this compares two system configurations. In Section IV-B, a separate force sensor measured pushes along three axes, and the ARX arm had a reported mean absolute error of 1.05 N. An ill-conditioned Jacobian can cause spikes; self-locking actuators and substantial stiction are not covered.</p></div></div>
+<a class="citation" href="https://arxiv.org/html/2603.00913#S4">论文 §IV-B 图 3、§IV-D、§V / Sections IV-B (Fig. 3), IV-D, and V</a></section><section class="reading-section" id="idea"><h2><span lang="zh-CN">先找估力什么时候不可信</span><small lang="en">Find when the force estimate becomes unreliable</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">待检验假设：雅可比矩阵接近奇异时，用阻尼最小二乘估计外力，能减少测量噪声引起的尖峰，但可能牺牲小力灵敏度。先做二维平面机械臂的合成数据实验：给定可知外力，添加相同的关节力矩噪声，比较普通伪逆和阻尼解。按姿态分组记录方向错误率、峰值误差和漏检率，预先固定阻尼与检测阈值；不训练模型。此 3–4 小时预实验只检验数值鲁棒性，不代表真机安全或控制效果。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Hypothesis: near singular configurations, damped least squares reduces noise-driven force spikes but may miss smaller forces. In a planar-arm simulation, inject known forces and identical joint torque noise, then compare the pseudoinverse and a damped solution. Group direction errors, peak error, and missed detections by pose, with damping and thresholds fixed beforehand. This three-to-four-hour pilot tests numerical robustness only, not hardware safety or closed-loop performance.</p></div></div>
+</section></article>
+<p class="scope">以上为中英对照导读。论文全文请通过英文原文链接阅读。</p>
+<aside class="related"><h2>相关馆藏</h2><ul><li><a href="/papers/wirecraft/">WireCraft · WireCraft：工业线缆装配的仿真基准</a></li><li><a href="/papers/legato/">Legato · 学习动作分块流策略的原生续接</a></li></ul></aside></main>
+<footer class="site-footer"><div class="wrap"><a href="/">我的博客</a><span>机器人与机械臂 · 双语研究馆藏</span></div></footer>
+</body></html>
