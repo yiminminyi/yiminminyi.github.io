@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MolmoSpaces：怎样用仿真判断机器人抓取得好不好？ · 论文图书馆</title><meta name="description" content="仿真评测的价值不只是跑得快，还在于能否预测哪些策略更值得上真机，以及能否找出总成功率掩盖的故障。">
+<link rel="icon" href="/img/favicon.png"><link rel="stylesheet" href="/papers/assets/library.css">
+
+
+<script src="/papers/assets/library.js" defer></script></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap" aria-label="主导航"><a class="brand" href="/papers/"><i aria-hidden="true"></i>论文图书馆</a><a href="/">返回博客</a></nav></header>
+<main class="wrap reader" id="main">
+<nav class="breadcrumb" aria-label="当前位置"><a href="/papers/">全部馆藏</a><span aria-hidden="true">/</span><span>MolmoSpaces</span></nav>
+<header class="reader-head"><p class="kicker">RSS 2026 · 双语导读 · 入馆 <time datetime="2026-12-09">2026-12-09</time></p>
+<h1>MolmoSpaces：怎样用仿真判断机器人抓取得好不好？</h1><p class="reader-english" lang="en">MolmoSpaces: Large-Scale Open Ecosystem for Robot Manipulation and Navigation</p><p class="authors">Yejin Kim, Wilbert Pumacay, Omar Rayyan, Max Argus, Winson Han, Eli Vanderbilt, Jordi Salvador, Abhay Deshpande, Rose Hendrix, Snehal Jauhri, Shuo Liu, Nur Muhammad Mahi Shafiullah, Maya Guru, Ainaz Eftekhar, Karen Farley, Donovan Clay, Jiafei Duan, Arjun Guru, Piper Wolters, Alvaro Herrasti, Ying-Chun Lee, Georgia Chalvatzaki, Yuchen Cui, Ali Farhadi, Dieter Fox, Ranjay Krishna</p><ul class="tags" aria-label="主题"><li>机器人基准</li><li>机械臂抓取</li><li>仿真到现实</li><li>公开数据</li></ul>
+<div class="source-links"><a href="https://roboticsproceedings.org/rss22/p091.html">英文原文</a><a href="https://arxiv.org/html/2602.11337">可读全文</a><a href="https://huggingface.co/datasets/allenai/molmospaces">公开资产与数据</a><a href="https://github.com/allenai/molmospaces">开源代码</a><button class="bookmark" type="button" hidden data-save="molmospaces" aria-pressed="false" aria-label="加入想读：MolmoSpaces"><span aria-hidden="true">＋</span> <b>想读</b></button></div></header>
+<nav class="toc" aria-label="导读目录"><a href="#problem">真机预算不够时，先测什么？</a><a href="#method">让同一策略面对可重复的变化</a><a href="#evidence">抓取排名吻合，但相关系数不是成功率</a><a href="#idea">小实验：遮挡位置和时机，哪个更关键？</a></nav>
+<fieldset class="view" hidden data-view><legend>阅读语言</legend><label><input type="radio" name="language" value="both" checked>中英对照</label><label><input type="radio" name="language" value="zh">中文</label><label><input type="radio" name="language" value="en">English</label></fieldset>
+<article aria-label="双语论文导读"><section class="reading-section" id="problem"><h2><span lang="zh-CN">真机预算不够时，先测什么？</span><small lang="en">What should be tested first on a limited hardware budget?</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">真实抓取测试的成本不仅是机器人运行时间，还包括更换物体、复位和记录失败。仿真容易批量运行，但如果排名不能预测真机表现，它就可能把有限的上机时间导向错误的策略。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Physical grasp testing requires not just robot time but resets, object swaps, and failure logging. Simulation is easier to scale, yet it can waste a limited hardware budget if its rankings do not track real-robot performance.</p></div></div>
+</section><section class="reading-section" id="method"><h2><span lang="zh-CN">让同一策略面对可重复的变化</span><small lang="en">Expose a fixed policy to repeatable changes</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">MolmoSpaces 把室内场景、物体模型、抓取标注和评测工具放进同一个开放体系，基准覆盖八类任务。它的实用之处是可以固定策略和任务，分别改写指令、改变初始关节位置或遮挡某个视角，把问题从“成功率多少”改成“在什么条件下掉分”。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">MolmoSpaces brings together indoor scenes, object assets, grasp annotations, and evaluation tooling with eight benchmark task types. Holding the task and policy fixed while varying prompts, initial joint positions, or camera visibility reveals which conditions drive failures.</p></div></div>
+</section><section class="reading-section" id="evidence"><h2><span lang="zh-CN">抓取排名吻合，但相关系数不是成功率</span><small lang="en">Grasp rankings align, but correlation is not success rate</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">第 5.2 节图 11 把仿真抓取与 RoboArena 筛出的 752 次真机抓取按策略比较，正文报告 Pearson 0.96、Spearman 0.98。真机统计采用 RoboArena 的部分成功判据；开、关任务的真机数据更少，不确定性更大。第 5.3 节的遮挡实验中，π₀.₅ 遮住腕部相机后的成功率为 2%，遮住第三人称相机时为 20%；这是特定策略和设置的结果。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Section 5.2, Figure 11, compares policy-level simulated pick performance with 752 real RoboArena pick trials using its partial-success criterion. The text reports Pearson 0.96 and Spearman 0.98. Open and close have fewer real episodes and wider uncertainty. In Section 5.3, π₀.₅ achieved 2% success with the wrist camera occluded and 20% with a third-person camera occluded, specific to that policy and evaluation setup.</p></div></div>
+<a class="citation" href="https://arxiv.org/html/2602.11337#S5.SS2">论文 §5.2 图 11 与 §5.3 / Sections 5.2 (Fig. 11) and 5.3</a></section><section class="reading-section" id="idea"><h2><span lang="zh-CN">小实验：遮挡位置和时机，哪个更关键？</span><small lang="en">Pilot: does occlusion location or timing matter more?</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">待检验假设：同样面积和时长的遮挡，放在接近物体的末段，比放在起始阶段更容易破坏抓取。仿真环境和公开权重就绪后，先用十几个固定场景比较无遮挡、早段遮挡和末段遮挡，固定起始位姿、随机种子和同一相机。先计时一组再定 3–4 小时内的样本量，记录配对成功率与首次失败阶段。合成遮挡不代表真实污渍或遮挡，少量场景也不足以推断真机表现。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Hypothesis: the same mask area and duration cause more pick failures during final approach than near the start. Once the simulator and public checkpoint are working, compare clean, early-mask, and late-mask conditions on a small set of matched scenarios. Hold the starting pose, seed, and camera fixed. Time one set before sizing a three-to-four-hour pilot; log paired success rates and the first failure phase. Synthetic masks and a small scenario sample do not establish real-robot performance.</p></div></div>
+</section></article>
+<p class="scope">以上为中英对照导读。论文全文请通过英文原文链接阅读。</p>
+<aside class="related"><h2>相关馆藏</h2><ul><li><a href="/papers/roboreel/">RoboReel · RoboReel：机器人从人类视频学操作，哪些画面最有用？</a></li><li><a href="/papers/wirecraft/">WireCraft · WireCraft：工业线缆装配的仿真基准</a></li></ul></aside></main>
+<footer class="site-footer"><div class="wrap"><a href="/">我的博客</a><span>机器人与机械臂 · 双语研究馆藏</span></div></footer>
+</body></html>
