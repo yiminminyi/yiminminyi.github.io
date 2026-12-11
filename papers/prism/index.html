@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRISM：面向精密工业操作的多模态数据集 · 论文图书馆</title><meta name="description" content="相机能看清插头接近接口，却未必能分辨轻微错位和卡住。PRISM 把工业操作的视频、机器人状态和接触信号放在同一时间轴上。">
+<link rel="icon" href="/img/favicon.png"><link rel="stylesheet" href="/papers/assets/library.css">
+
+
+<script src="/papers/assets/library.js" defer></script></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap" aria-label="主导航"><a class="brand" href="/papers/"><i aria-hidden="true"></i>论文图书馆</a><a href="/">返回博客</a></nav></header>
+<main class="wrap reader" id="main">
+<nav class="breadcrumb" aria-label="当前位置"><a href="/papers/">全部馆藏</a><span aria-hidden="true">/</span><span>PRISM</span></nav>
+<header class="reader-head"><p class="kicker">IROS 2026 · 双语导读 · 入馆 <time datetime="2026-12-11">2026-12-11</time></p>
+<h1>PRISM：面向精密工业操作的多模态数据集</h1><p class="reader-english" lang="en">PRISM: Precision and contact-rich Real-world Industrial Skill dataset with Multimodal sensing</p><p class="authors">Tengbo Yu, Jiahao Wu, Hanning Wang, Rui Chen, Chuanhou Liu, Chuang Sun, Hangxin Liu</p><ul class="tags" aria-label="主题"><li>机器人操作</li><li>智能制造</li><li>接触操作</li><li>公开数据集</li></ul>
+<div class="source-links"><a href="https://arxiv.org/abs/2608.17962">英文原文</a><a href="https://rasevents.org/uploads/documents/pdfviewer/9d/30/234032-1531.pdf">会议论文</a><a href="https://tengbo-yu.github.io/PRISM/">项目页</a><a href="https://modelscope.cn/datasets/Turboyuuuu/PRISM">数据集</a><button class="bookmark" type="button" hidden data-save="prism" aria-pressed="false" aria-label="加入想读：PRISM"><span aria-hidden="true">＋</span> <b>想读</b></button></div></header>
+<nav class="toc" aria-label="导读目录"><a href="#problem">看得见，不等于插得进去</a><a href="#method">把快慢不同的传感信号对齐</a><a href="#evidence">多 100 条示范，也没解决插拔</a><a href="#idea">3–4 小时小实验：低采样率会漏掉接触峰吗？</a></nav>
+<fieldset class="view" hidden data-view><legend>阅读语言</legend><label><input type="radio" name="language" value="both" checked>中英对照</label><label><input type="radio" name="language" value="zh">中文</label><label><input type="radio" name="language" value="en">English</label></fieldset>
+<article aria-label="双语论文导读"><section class="reading-section" id="problem"><h2><span lang="zh-CN">看得见，不等于插得进去</span><small lang="en">Seeing the connector is not enough</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">夹爪和接口在图像里已经对齐，并不意味着接触力合理。零件偏了一点，可能先顶住孔边，也可能顺利滑入，外部视角看起来却差不多。工业数据要记录的不只是最后成功的动作，还包括首次接触、对不准之后的纠偏、以及卡住时的状态。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">A connector can look aligned even when it presses against the edge of its socket. From an external camera, a smooth insertion and an early jam can look almost identical. Industrial demonstrations need to capture the transition into contact and the corrective motions, not just the successful end pose.</p></div></div>
+</section><section class="reading-section" id="method"><h2><span lang="zh-CN">把快慢不同的传感信号对齐</span><small lang="en">Aligning sensor streams recorded at different rates</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">PRISM 收录约 45 小时、5,000 多条遥操作轨迹，覆盖电子元件插拔、卡尺包装和传送带分拣等 25 种以上任务。作者给图像、机器人状态和接触信号保留时间戳，并统一轨迹格式。表 III 列出的采样率为 RGB-D 15 Hz、视触觉 30 Hz、六轴力和力矩 100 Hz；不是每条轨迹都具备所有模态。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">PRISM collects over 5,000 teleoperated trajectories, about 45 hours, across more than 25 tasks including connector insertion and removal, caliper packing, and conveyor sorting. Timestamps align image, robot-state, and contact streams in one episode format. Table III lists 15 Hz RGB-D, 30 Hz visuotactile imagery, and 100 Hz six-axis force/torque, but not every episode carries every modality.</p></div></div>
+</section><section class="reading-section" id="evidence"><h2><span lang="zh-CN">多 100 条示范，也没解决插拔</span><small lang="en">More demonstrations did not solve insertion</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">表 IV 中，双臂 Realman 真机上，π₀ 的任务示范由 100 条增至 200 条后，卡尺包装由 65% 升至 80%，电子元件插拔由 10% 升至 20%，每种配置评测 20 次。表 V 在 200 条任务示范下加入整库预训练，插拔为 25%。同一模型在不同任务上的差距比只看平均分更有意思。这组对照没有单独证明力或触觉输入贡献了多少。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">In Table IV’s real-robot evaluation on a bimanual Realman, increasing π₀ task demonstrations from 100 to 200 raised caliper packing from 65% to 80%, but connector insertion/removal only from 10% to 20%. Each configuration was evaluated in 20 trials. In Table V, dataset-wide pretraining with 200 task demonstrations brought insertion/removal to 25%. The difference across tasks is more informative than an average. These comparisons do not isolate the contribution of force or touch inputs.</p></div></div>
+<a class="citation" href="https://arxiv.org/html/2608.17962#S4">论文 §IV，表 IV–V / Paper §IV, Tables IV–V</a></section><section class="reading-section" id="idea"><h2><span lang="zh-CN">3–4 小时小实验：低采样率会漏掉接触峰吗？</span><small lang="en">A 3–4 hour test: do lower rates miss contact peaks?</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">先核对公开子集里是否有带原始时间戳的 100 Hz 六轴力数据。抽一批同设备、同插拔任务的轨迹，以接触前中位数校正偏置；固定同一对齐窗口，将原始力曲线分别保留在 100 Hz、按 15 Hz 时间点抽取、按 15 Hz 时间窗取峰值。比较后两种记录的峰值保留率，并改变抽样相位，检查漏峰是否稳定出现。100 Hz 记录只是离线参照，不是真值，力峰也可能来自惯性或传感器偏置。如果公开版已重采样，改用实际可得频率并在结论里注明。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">First check whether the public subset exposes timestamped 100 Hz wrench streams. Sample connector trajectories from one platform and task, subtract a pre-contact baseline, and keep the same aligned window. Compare the logged high-rate curve with 15 Hz point samples and 15 Hz windows retaining their peaks. Measure peak retention across sampling phases. The logged high-rate curve is an offline reference, not ground truth; peaks can reflect inertia or sensor bias. If the release is already resampled, use and report the available rate.</p></div></div>
+</section></article>
+<p class="scope">以上为中英对照导读。论文全文请通过英文原文链接阅读。</p>
+<aside class="related"><h2>相关馆藏</h2><ul><li><a href="/papers/robotrack/">RoboTrack · RoboTrack：真实机器人操作中的点跟踪</a></li><li><a href="/papers/minimalist-compliance/">Minimalist Compliance · 极简柔顺控制：不用腕部力传感器，机械臂如何感知接触？</a></li></ul></aside></main>
+<footer class="site-footer"><div class="wrap"><a href="/">我的博客</a><span>机器人与机械臂 · 双语研究馆藏</span></div></footer>
+</body></html>
