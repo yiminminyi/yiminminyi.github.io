@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ContactBench 1.0：机器人日常接触操作基准 · 论文图书馆</title><meta name="description" content="开门成功不等于开得稳。ContactBench 同时记录完成率、动作推进到哪一步和腕部受力，并提供可更换阻力设定的仿真资产。">
+<link rel="icon" href="/img/favicon.png"><link rel="stylesheet" href="/papers/assets/library.css">
+
+
+<script src="/papers/assets/library.js" defer></script></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap" aria-label="主导航"><a class="brand" href="/papers/"><i aria-hidden="true"></i>论文图书馆</a><a href="/">返回博客</a></nav></header>
+<main class="wrap reader" id="main">
+<nav class="breadcrumb" aria-label="当前位置"><a href="/papers/">全部馆藏</a><span aria-hidden="true">/</span><span>ContactBench 1.0</span></nav>
+<header class="reader-head"><p class="kicker">arXiv 2026 预印本 · 双语导读 · 入馆 <time datetime="2026-12-12">2026-12-12</time></p>
+<h1>ContactBench 1.0：机器人日常接触操作基准</h1><p class="reader-english" lang="en">ContactBench 1.0: A Benchmark for Everyday Contact-Rich Robotic Manipulation</p><p class="authors">Jingyi Xiang, Yixuan Wang, Jeannette Bohg, Wenzhen Yuan</p><ul class="tags" aria-label="主题"><li>机器人操作</li><li>接触操作</li><li>仿真到现实</li><li>评测基准</li></ul>
+<div class="source-links"><a href="https://arxiv.org/abs/2610.24512">英文原文</a><a href="https://jingyi-xiang.github.io/contactbench/index.html">项目与任务</a><a href="https://github.com/Michaelwyx/contactbench-sim">仿真代码</a><button class="bookmark" type="button" hidden data-save="contactbench-1" aria-pressed="false" aria-label="加入想读：ContactBench 1.0"><span aria-hidden="true">＋</span> <b>想读</b></button></div></header>
+<nav class="toc" aria-label="导读目录"><a href="#problem">开了门，为什么还可能做得不好？</a><a href="#method">固定外观，单独改变阻力</a><a href="#evidence">成功率相近，腕部受力却不一样</a><a href="#idea">3–4 小时小实验：同一外观，改弹簧后会怎样？</a></nav>
+<fieldset class="view" hidden data-view><legend>阅读语言</legend><label><input type="radio" name="language" value="both" checked>中英对照</label><label><input type="radio" name="language" value="zh">中文</label><label><input type="radio" name="language" value="en">English</label></fieldset>
+<article aria-label="双语论文导读"><section class="reading-section" id="problem"><h2><span lang="zh-CN">开了门，为什么还可能做得不好？</span><small lang="en">Why opening the door is not enough</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">同样是开门，有的机器人刚好转开把手，有的得用大力扭。只看最终成功，就会把两次都记成 1。插充电器也一样：到达插口、顶住外壳、真正插入不是一回事。要分辨这些情况，评测还得记录过程和接触力。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Two robots can both open a door even if one barely turns the knob and the other has to wrench it around. A binary score counts both as successes. Likewise, reaching a socket, pressing against the housing, and seating a plug are different outcomes. Evaluating contact calls for progress and force measurements as well as completion.</p></div></div>
+</section><section class="reading-section" id="method"><h2><span lang="zh-CN">固定外观，单独改变阻力</span><small lang="en">Vary the resistance without changing appearance</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">作者把日常操作拆成八类技能，设计 36 个任务和 40 多个可 3D 打印的资产，并提供对应的模拟机制。任务变体可以换外形，也可以让外形保持不变，只改变弹簧等内部阻力。后一种对照更适合问：策略遇到摄像头看不出来的变化时，能不能调整动作？</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">The authors organize everyday contact into eight skill categories, with 36 tasks and over 40 printable assets backed by simulated mechanisms. Variants can alter visible geometry or keep appearance fixed while changing internal resistance, for example with a different spring. The latter asks whether a policy can adapt to a change the camera cannot see.</p></div></div>
+</section><section class="reading-section" id="evidence"><h2><span lang="zh-CN">成功率相近，腕部受力却不一样</span><small lang="en">Similar completion, different wrist loads</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">作者在六个任务上测试策略。开门任务中，视觉策略 π₀.₅ 完成 30/30 次，视触觉策略 FTP-1 完成 29/30 次；腕部峰值超过 40 N 的试验比例分别为 7% 和 43%。插充电器时，同两种策略仅成功 6/30 和 4/30 次。40 N 是该评测的统计阈值，不是通用安全上限；这两种策略也不只在传感输入上有差异，不能据此断定触觉本身拖累了表现。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Across the six evaluated tasks, the door example illustrates why metrics matter. Vision-only π₀.₅ opens the door in 30 of 30 trials and visuotactile FTP-1 in 29 of 30, yet their wrist-force peaks exceed 40 N in 7% and 43% of trials. For plugging in a charger, they succeed in only 6 and 4 of 30. The 40 N cutoff is a reporting threshold, not a universal safety limit. The methods differ in more than their sensor inputs, so this is not evidence that touch itself hurts performance.</p></div></div>
+<a class="citation" href="https://jingyi-xiang.github.io/contactbench/index.html">作者项目页 · Policy Benchmarking Experiments / 论文实验</a></section><section class="reading-section" id="idea"><h2><span lang="zh-CN">3–4 小时小实验：同一外观，改弹簧后会怎样？</span><small lang="en">A 3–4 hour test: same appearance, different spring</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">从开门资产开始，用仿真仓库的机构探测检查。固定旋钮外形、解锁角和探测角速度，只比较普通与较硬的弹簧。先看力矩–角度曲线和达到同一角度所需峰值力矩；若时间允许，再用同一条脚本策略记录是否解锁以及峰值力矩，保持起始姿态不变。假设是更硬的弹簧会抬高峰值，但二元完成结果可能不变。先做资产级验证，不必训练模型；别把仿真曲线当成真机测量。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Start with the simulator’s knob mechanism probe. Hold knob geometry, unlock angle, and probing angular speed constant and compare a nominal and a stiffer spring. Record the torque–angle curve and peak torque to the same angle. If time permits, run the same scripted policy from the same start and log both unlock and peak torque. The hypothesis is that a stiffer spring raises peak torque even when binary completion is unchanged. This is an asset-level diagnostic rather than a trained-policy benchmark or a real-robot measurement.</p></div></div>
+</section></article>
+<p class="scope">以上为中英对照导读。论文全文请通过英文原文链接阅读。</p>
+<aside class="related"><h2>相关馆藏</h2><ul><li><a href="/papers/prism/">PRISM · PRISM：面向精密工业操作的多模态数据集</a></li><li><a href="/papers/robotrack/">RoboTrack · RoboTrack：真实机器人操作中的点跟踪</a></li><li><a href="/papers/molmospaces/">MolmoSpaces · MolmoSpaces：怎样用仿真判断机器人抓取得好不好？</a></li></ul></aside></main>
+<footer class="site-footer"><div class="wrap"><a href="/">我的博客</a><span>机器人与机械臂 · 双语研究馆藏</span></div></footer>
+</body></html>
