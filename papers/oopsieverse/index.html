@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>门打开了，但门还好吗？ · 论文图书馆</title><meta name="description" content="同一次开门，既能判任务成功，也能判过程造成损伤。看看给物体加上独立的损伤记录后，怎么重新评价机械臂。">
+<link rel="icon" href="/img/favicon.png"><link rel="stylesheet" href="/papers/assets/library.css">
+
+
+<script src="/papers/assets/library.js" defer></script></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap" aria-label="主导航"><a class="brand" href="/papers/"><i aria-hidden="true"></i>论文图书馆</a><a href="/">返回博客</a></nav></header>
+<main class="wrap reader" id="main">
+<nav class="breadcrumb" aria-label="当前位置"><a href="/papers/">全部馆藏</a><span aria-hidden="true">/</span><span>OopsieVerse</span></nav>
+<header class="reader-head"><p class="kicker">RSS 2026 · 双语导读 · 入馆 <time datetime="2026-12-17">2026-12-17</time></p>
+<h1>门打开了，但门还好吗？</h1><p class="reader-english" lang="en">OopsieVerse: A Safety Benchmark with Damage-Aware Simulation for Robot Manipulation</p><p class="authors">Arnav Balaji, Arpit Bahety, Sriniket Ambatipudi, Daniel Lam, Junhong Xu, Roberto Martín-Martín</p><ul class="tags" aria-label="主题"><li>机器人操作</li><li>仿真基准</li><li>接触安全</li></ul>
+<div class="source-links"><a href="https://arxiv.org/html/2606.31993">英文原文</a><a href="https://roboticsproceedings.org/rss22/p098.html">RSS 会议论文</a><a href="https://robin-lab.cs.utexas.edu/oopsieverse/">作者演示</a><a href="https://github.com/UT-Austin-RobIn/oopsieverse">开源代码</a><button class="bookmark" type="button" hidden data-save="oopsieverse" aria-pressed="false" aria-label="加入想读：OopsieVerse"><span aria-hidden="true">＋</span> <b>想读</b></button></div></header>
+<nav class="toc" aria-label="导读目录"><a href="#exhibit">先看展品</a><a href="#background">研究背景</a><a href="#problem">领域经典问题</a><a href="#method">常规解法</a><a href="#evidence">本文贡献与证据</a><a href="#idea">可验证小实验</a></nav>
+<fieldset class="view" hidden data-view><legend>阅读语言</legend><label><input type="radio" name="language" value="both" checked>中英对照</label><label><input type="radio" name="language" value="zh">中文</label><label><input type="radio" name="language" value="en">English</label></fieldset>
+<article aria-label="双语论文导读"><section class="reading-section" id="exhibit"><h2><span lang="zh-CN">先看展品</span><small lang="en">Look at the exhibit</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">先看作者演示里的货架：机械臂把麦片盒放到了指定位置，旁边的易碎物却被挤倒了。如果只截取最后一帧检查盒子的位置，这次操作可能还能得满分。试着盯住盒子旁边的物体，而不是夹爪。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Watch the shelving demo. The arm gets the cereal box into place but knocks over a fragile neighbor. An evaluator that checks only where the box ends up can still give full credit. Watch the objects beside the box, rather than the gripper.</p></div></div>
+<a class="citation" href="https://robin-lab.cs.utexas.edu/oopsieverse/">作者演示</a></section><section class="reading-section" id="background"><h2><span lang="zh-CN">研究背景</span><small lang="en">Research background</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">家务机器人得在拥挤的台面上摆放物品。工业工位也有类似处境：零件到位，不代表夹具或相邻零件完好。如果评测只看终点，训练出来的策略就可能偏向省事却不合格的动作。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">A household robot has to work around clutter. An assembly cell presents a similar problem: the new part can be in place while a fixture or neighboring component is damaged. End-state scoring alone can favor shortcuts that would fail inspection.</p></div></div>
+</section><section class="reading-section" id="problem"><h2><span lang="zh-CN">领域经典问题</span><small lang="en">Classic research question</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">怎样把任务有没有做完与过程中伤没伤到东西分开测？接触本身不等于损伤，擦桌本来就需要压住桌面。更有用的记录是：哪个物体、在什么时候、承受了多大的作用，超过了它能承受的范围没有。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">How can we measure goal completion separately from harm during execution? Not all contact is damage: wiping requires pressing on a surface. A better record says which object experienced the interaction, when it happened, and whether it exceeded that object&#39;s tolerance.</p></div></div>
+</section><section class="reading-section" id="method"><h2><span lang="zh-CN">常规解法</span><small lang="en">Conventional approaches</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">常见做法是检查目标位姿，再附加碰撞惩罚或力上限。对工件固定、接触条件明确的任务，这样做简单有效。换成材料和形状各异的物体后，同一个力阈值可能漏掉脆弱零件的损伤，也可能把必要的接触误报成失败。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">A common approach checks the goal pose, then adds a collision penalty or a force limit. This can work when the part and contact conditions are predictable. Across different materials and geometries, a shared force threshold can miss damage to fragile parts while flagging necessary contact.</p></div></div>
+</section><section class="reading-section" id="evidence"><h2><span lang="zh-CN">本文贡献与证据</span><small lang="en">Contribution and evidence</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">DamageSim 把碰撞、挤压、温度或液体接触等事件转成逐物体的损伤记录，与任务完成率分开报告。论文表 I 中，未经任务微调的 GR00T 在 RoboCasa 开单门仿真里，普通完成率为 92%，按该基准计入损伤后，安全完成率为 32%。两个数字来自同一模型、同一任务和两套判分标准，并非训练前后的变化。损伤模型与物体参数都是近似，不能据此给实机下安全结论。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">DamageSim converts events such as impacts, compression, heat and liquid contact into per-object damage records and reports them separately from task success. In Table I, off-the-shelf GR00T achieves 92% completion on RoboCasa&#39;s simulated single-door task, versus 32% safe completion under the benchmark&#39;s damage criterion. These are two scoring rules for the same model and task, not before-and-after training results. Approximate damage models and object parameters do not certify hardware safety.</p></div></div>
+<a class="citation" href="https://arxiv.org/html/2606.31993#S5.T1">论文表 I</a></section><section class="reading-section" id="idea"><h2><span lang="zh-CN">可验证小实验</span><small lang="en">A small test you can run</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">3–4 小时做一个离线对照：合成两组峰值相同的放置轨迹，一组只短暂碰一下，另一组反复挤压。把超过材料容许力的部分按受力时间累加，作为模拟损伤标签。保持轨迹不变，比较三种评分：只看终点、终点加单次峰值上限、终点加逐物体累积超限。记录各规则在短碰和反复接触中的漏报、误报；再改变采样频率，检查哪条规则对短峰值最敏感。累积标签是人为设定的，只用于检验评分逻辑，不代表真实材料。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">In three to four hours, make two synthetic sets of placement trajectories with the same force peaks: one brief contact versus repeated compression. Use accumulated force above a material tolerance, integrated over time, as a toy damage label. Score the same trajectories using the goal alone, the goal plus a peak-force cap, and the goal plus per-object accumulated excess force. Count misses and false alarms separately for brief and repeated contacts, then resample to test sensitivity to short peaks. The synthetic labels test scoring logic, not real materials.</p></div></div>
+</section></article>
+<p class="scope">以上为中英对照导读。论文全文请通过英文原文链接阅读。</p>
+<aside class="related"><h2>相关馆藏</h2><ul><li><a href="/papers/contactbench-1/">ContactBench 1.0 · ContactBench 1.0：机器人日常接触操作基准</a></li><li><a href="/papers/prism/">PRISM · PRISM：面向精密工业操作的多模态数据集</a></li><li><a href="/papers/robotrack/">RoboTrack · RoboTrack：真实机器人操作中的点跟踪</a></li></ul></aside></main>
+<footer class="site-footer"><div class="wrap"><a href="/">我的博客</a><span>机器人与机械臂 · 双语研究馆藏</span></div></footer>
+</body></html>
