@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人手摸到的卡顿，机械手能认出来吗？ · 论文图书馆</title><meta name="description" content="人手和机械手用了不同的触觉传感器。TactAlign 先让两套读数表达相近的接触状态，再用人手示范帮机器人学插接。">
+<link rel="icon" href="/img/favicon.png"><link rel="stylesheet" href="/papers/assets/library.css">
+
+
+<script src="/papers/assets/library.js" defer></script></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap" aria-label="主导航"><a class="brand" href="/papers/"><i aria-hidden="true"></i>论文图书馆</a><a href="/">返回博客</a></nav></header>
+<main class="wrap reader" id="main">
+<nav class="breadcrumb" aria-label="当前位置"><a href="/papers/">全部馆藏</a><span aria-hidden="true">/</span><span>TactAlign</span></nav>
+<header class="reader-head"><p class="kicker">RSS 2026 · 双语导读 · 入馆 <time datetime="2026-12-18">2026-12-18</time></p>
+<h1>人手摸到的卡顿，机械手能认出来吗？</h1><p class="reader-english" lang="en">TactAlign: Human-to-Robot Policy Transfer via Tactile Alignment</p><p class="authors">Youngsun Wi, Jessica Yin, Elvis Xiang, Akash Sharma, Jitendra Malik, Mustafa Mukadam, Nima Fazeli, Tess Hellebrekers</p><ul class="tags" aria-label="主题"><li>触觉感知</li><li>机器人操作</li><li>跨本体迁移</li></ul>
+<div class="source-links"><a href="https://arxiv.org/html/2602.13579">英文原文</a><a href="https://www.roboticsproceedings.org/rss22/p006.html">RSS 会议论文</a><a href="https://yswi.github.io/tactalign/">作者演示</a><button class="bookmark" type="button" hidden data-save="tactalign" aria-pressed="false" aria-label="加入想读：TactAlign"><span aria-hidden="true">＋</span> <b>想读</b></button></div></header>
+<nav class="toc" aria-label="导读目录"><a href="#exhibit">先看展品</a><a href="#background">研究背景</a><a href="#problem">领域经典问题</a><a href="#method">常规解法</a><a href="#evidence">本文贡献与证据</a><a href="#idea">可验证小实验</a></nav>
+<fieldset class="view" hidden data-view><legend>阅读语言</legend><label><input type="radio" name="language" value="both" checked>中英对照</label><label><input type="radio" name="language" value="zh">中文</label><label><input type="radio" name="language" value="en">English</label></fieldset>
+<article aria-label="双语论文导读"><section class="reading-section" id="exhibit"><h2><span lang="zh-CN">先看展品</span><small lang="en">Look at the exhibit</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">先看作者的插接演示：机械手拿起转接头时，抓住的位置不总一样。端头碰到插座后，它还得挪一挪、对准再推进。看这几下小动作，想想你闭着眼插接时，是怎么靠指尖判断该往哪边调整的。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Start with the insertion demo. The robot does not always grasp the adapter in the same place. After the tip meets the socket, the hand still has to search, align, and push. Watch those small corrections and think about what your fingertips would tell you if you could not see the socket.</p></div></div>
+<a class="citation" href="https://yswi.github.io/tactalign/">作者演示 / Author demos</a></section><section class="reading-section" id="background"><h2><span lang="zh-CN">研究背景</span><small lang="en">Research background</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">让人戴手套做示范，通常比反复操控机器人省事。但手套和机械手的触觉传感器不一样：同一种接触可以产生两套不同的读数。直接把数据混到一起，机器人可能把传感器的差异误当成接触差异。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Collecting examples with a glove can be easier than repeatedly teleoperating a robot. But the glove and robot have different tactile sensors, so the same contact can yield different readings. Pooling the data directly can make those sensor differences look like different contact events.</p></div></div>
+</section><section class="reading-section" id="problem"><h2><span lang="zh-CN">领域经典问题</span><small lang="en">Classic research question</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">跨传感器迁移要保留的是接触的意义，例如压紧还是横向蹭到，而不是让原始数值看起来一样。这里的「对齐」就是把两边的读数变成策略能用同一套规则解释的特征。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Transfer across sensors should preserve what contact means, such as a normal press versus a sideways rub, rather than make raw readings look identical. Alignment here means turning observations into features that a policy can interpret consistently across the two devices.</p></div></div>
+</section><section class="reading-section" id="method"><h2><span lang="zh-CN">常规解法</span><small lang="en">Conventional approaches</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">可以只收机器人自己的示范，读数最一致，但采集成本高。也可以在两套传感器上复现相同的接触，拿一对一标定数据建立映射；好处是对应关系明确，难点是手形和传感方式不同，接触难以一一复现。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">One option is to use only robot demonstrations: consistent readings, but expensive collection. Another is to reproduce matching contacts on both sensors and fit a mapping from paired calibration samples. The matches are clear, but can be hard to reproduce across different hands and sensing mechanisms.</p></div></div>
+</section><section class="reading-section" id="evidence"><h2><span lang="zh-CN">本文贡献与证据</span><small lang="en">Contribution and evidence</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">TactAlign 先借助物体交互线索找近似匹配的样本，再用整流流模型将手套的触觉特征映射到机器人一侧。原文表 II 的插接实验中，六种物体平均成功率为：无对齐 12%，不用触觉 42%，完整方法 72%，每种物体测试 10 次。这个对照说明这套装置上直接混用触觉可能不如不用；论文只验证了一种手套与机械手的组合。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">TactAlign uses object-interaction cues to find approximate matches, then learns a rectified-flow mapping from glove features to the robot feature space. In Table II, insertion averaged 12% without alignment, 42% without tactile input, and 72% with the full method over six objects, with ten rollouts per object. Unaligned touch can hurt on this setup. The paper evaluates only one glove–robot pairing.</p></div></div>
+<a class="citation" href="https://arxiv.org/html/2602.13579#S4.T2">论文表 II / Paper Table II</a></section><section class="reading-section" id="idea"><h2><span lang="zh-CN">可验证小实验</span><small lang="en">A small test you can run</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">用合成数据做一个不需机器人的对照：用二维向量表示正压力与横向力，把其中一套读数旋转坐标并改变量程。固定分类器与测试样本，对比直接读数、逐轴归一化、用少量标定样本拟合二维线性映射，记录对「压紧／横蹭」的误判率。分别开启量程变化和轴旋转，检查归一化在哪一步失效。这个小实验只检验坐标不一致的影响，不复现论文的非配对训练。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Run a synthetic test without a robot. Represent normal and lateral force as a 2D vector, then rotate and rescale one sensor&#39;s readings. Keep the classifier and test examples fixed. Compare raw readings, per-axis normalization, and a 2D linear map fitted on a small calibration set; measure press-versus-rub misclassification. Toggle rescaling and rotation separately to see where normalization fails. This tests coordinate mismatch, not the paper&#39;s unpaired training.</p></div></div>
+</section></article>
+<p class="scope">以上为中英对照导读。论文全文请通过英文原文链接阅读。</p>
+<aside class="related"><h2>相关馆藏</h2><ul><li><a href="/papers/oopsieverse/">OopsieVerse · 门打开了，但门还好吗？</a></li><li><a href="/papers/contactbench-1/">ContactBench 1.0 · ContactBench 1.0：机器人日常接触操作基准</a></li><li><a href="/papers/prism/">PRISM · PRISM：面向精密工业操作的多模态数据集</a></li></ul></aside></main>
+<footer class="site-footer"><div class="wrap"><a href="/">我的博客</a><span>机器人与机械臂 · 双语研究馆藏</span></div></footer>
+</body></html>
