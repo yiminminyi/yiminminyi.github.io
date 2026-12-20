@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LightTact：指尖没有明显压痕，机械臂怎么知道碰到了？ · 论文图书馆</title><meta name="description" content="让真正接触的区域在指尖相机里显出来，而不是等材料被压出形变。">
+<link rel="icon" href="/img/favicon.png"><link rel="stylesheet" href="/papers/assets/library.css">
+
+
+<script src="/papers/assets/library.js" defer></script></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap" aria-label="主导航"><a class="brand" href="/papers/"><i aria-hidden="true"></i>论文图书馆</a><a href="/">返回博客</a></nav></header>
+<main class="wrap reader" id="main">
+<nav class="breadcrumb" aria-label="当前位置"><a href="/papers/">全部馆藏</a><span aria-hidden="true">/</span><span>LightTact</span></nav>
+<header class="reader-head"><p class="kicker">RSS 2026 · 双语导读 · 入馆 <time datetime="2026-12-20">2026-12-20</time></p>
+<h1>LightTact：指尖没有明显压痕，机械臂怎么知道碰到了？</h1><p class="reader-english" lang="en">LightTact: A Visual-Tactile Fingertip Sensor for Deformation-Independent Contact Sensing</p><p class="authors">Changyi Lin, Boda Huo, Mingyang Yu, Emily Ruppel, Bingqing Chen, Jonathan Francis, Ding Zhao</p><ul class="tags" aria-label="主题"><li>视觉触觉</li><li>轻接触</li><li>机械臂操作</li></ul>
+<div class="source-links"><a href="https://arxiv.org/html/2512.20591">英文原文</a><a href="https://www.roboticsproceedings.org/rss22/p193.html">RSS 论文页</a><a href="https://linchangyi1.github.io/LightTact/">项目演示</a><a href="https://github.com/linchangyi1/LightTact">开源仓库</a><button class="bookmark" type="button" hidden data-save="lighttact" aria-pressed="false" aria-label="加入想读：LightTact"><span aria-hidden="true">＋</span> <b>想读</b></button></div></header>
+<nav class="toc" aria-label="导读目录"><a href="#exhibit">先看展品：触到水面就停</a><a href="#background">研究背景：第一次接触比最后一次更难看见</a><a href="#problem">经典问题：触觉到底在测什么？</a><a href="#method">常规解法：读出压痕或力的变化</a><a href="#evidence">本文证据：背景能压暗，但并非永远全黑</a><a href="#idea">可验证小实验：灯一变，阈值还靠谱吗？</a></nav>
+<fieldset class="view" hidden data-view><legend>阅读语言</legend><label><input type="radio" name="language" value="both" checked>中英对照</label><label><input type="radio" name="language" value="zh">中文</label><label><input type="radio" name="language" value="en">English</label></fieldset>
+<article aria-label="双语论文导读"><section class="reading-section" id="exhibit"><h2><span lang="zh-CN">先看展品：触到水面就停</span><small lang="en">The exhibit: stopping at the water surface</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">机械臂把指尖朝下，慢慢靠近桌上的一小滩水。正常的外部视角里，指尖几乎遮住了那条缝；指尖自己的相机里，暗底上已经出现了一片接触区域。机器人随后边横移边调高度，不必先压到桌面才知道自己碰到了水。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">A robot lowers a fingertip toward a small puddle. From outside, the fingertip nearly hides the gap. Inside the fingertip camera, the contact patch has already appeared against a dark background. The arm then sweeps sideways while adjusting its height instead of waiting for the table to push back.</p></div></div>
+<a class="citation" href="https://arxiv.org/html/2512.20591#S4.SS3">原文 §IV-C，图 8</a></section><section class="reading-section" id="background"><h2><span lang="zh-CN">研究背景：第一次接触比最后一次更难看见</span><small lang="en">Background: the first touch is hard to see</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">夹取很薄的薄膜、蘸取膏体或接近液面时，机械臂需要在接触刚发生时就得到反馈。这时腕部摄像头可能被夹爪遮挡，力信号也可能小到难与噪声区分。等到物体明显变形再反应，对这类操作可能已经太晚。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Lifting a thin film, dipping into a cream, and meeting a liquid surface all benefit from feedback at the first instant of touch. The gripper can block the wrist camera just when the force signal is hard to separate from noise. Waiting for visible deformation may be too late.</p></div></div>
+</section><section class="reading-section" id="problem"><h2><span lang="zh-CN">经典问题：触觉到底在测什么？</span><small lang="en">Classic question: what is the sensor measuring?</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">判断有没有碰到、找出哪些像素属于接触区、估算力的大小，是三个不同任务。本文瞄准前两个。关键区别是：弱形变会让以压痕为依据的检测失去信号，但只要接触改变了界面的光路，就仍有可能看见接触。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Detecting touch, locating its footprint, and estimating force are separate problems. This paper targets the first two. A weak indentation can starve a deformation-based detector of signal, yet touching can still change how light travels across the interface.</p></div></div>
+</section><section class="reading-section" id="method"><h2><span lang="zh-CN">常规解法：读出压痕或力的变化</span><small lang="en">Conventional methods: read indentation or force</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">常见视觉触觉传感器用内部相机观察软表面的形变，适合压痕足够明显时恢复纹理和形状；腕部力传感器擅长感知整体受力，但通常不能直接给出每个接触像素。把阈值一味调低会放大噪声，不一定能把最轻的触碰从背景里挑出来。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Many camera-based tactile sensors read deformation of a compliant surface, which can be informative about shape and texture once an imprint is visible. A wrist force sensor reads loads rather than the pixel footprint. Merely lowering a threshold can admit more noise without revealing the lightest touches.</p></div></div>
+</section><section class="reading-section" id="evidence"><h2><span lang="zh-CN">本文证据：背景能压暗，但并非永远全黑</span><small lang="en">Evidence: the background stays dark, up to a point</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">LightTact 用侧视光路抑制未接触区的光，接触后由物体散射的光才更容易进入相机。表 II 固定内照明为 430 lx：外照明 2010 lx 时，无接触图像平均灰度为 2.94；升到 3520 lx 时增至 6.90。图 7 另给出轻放小珠的定性对照。这些结果支持特定条件下的接触检测，不等于测得准确的力，也不保证任意照明都有效。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">A side-view optical layout rejects much of the light from untouched areas, while contact scatters light into the camera. With internal illumination fixed at 430 lux in Table II, mean no-contact intensity rose from 2.94 at 2,010 lux ambient to 6.90 at 3,520 lux. Figure 7 separately shows a qualitative comparison for lightly placed beads. These are contact observations in the tested setup, not calibrated force readings or a guarantee across lighting conditions.</p></div></div>
+<a class="citation" href="https://arxiv.org/html/2512.20591#S4">原文 §IV-A 表 II、§IV-B 图 7</a></section><section class="reading-section" id="idea"><h2><span lang="zh-CN">可验证小实验：灯一变，阈值还靠谱吗？</span><small lang="en">A small test: does the threshold survive a lighting change?</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">用同一组作者演示的接触与空白帧离线做测试，先固定曝光条件下的阈值，再人为给相同帧加不同背景偏移。对照固定灰度阈值和先减同亮度的空白参考帧再阈值化，统计空白帧误报像素率及手工粗标接触区的召回率。预期参考帧能减少均匀偏移下的误报；反光、局部变化和压缩噪声不由这种模拟覆盖，不当作实机复现。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Use contact and empty frames from the authors’ demonstrations offline. Tune a threshold once, then apply synthetic background offsets to the same frames. Compare a fixed intensity threshold with subtraction of an empty reference at the same offset before thresholding. Measure false-positive pixels on empty frames and recall against a rough hand-labeled contact region. Background subtraction should help under uniform drift; reflections, spatial changes, and video compression limit what this toy test says about hardware.</p></div></div>
+</section></article>
+<p class="scope">以上为中英对照导读。论文全文请通过英文原文链接阅读。</p>
+</main>
+<footer class="site-footer"><div class="wrap"><a href="/">我的博客</a><span>机器人与机械臂 · 双语研究馆藏</span></div></footer>
+</body></html>
