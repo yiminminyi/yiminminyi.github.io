@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRAFT：机械手要抓树莓，究竟哪里该软？ · 论文图书馆</title><meta name="description" content="把软材料留给关节、硬材料留给指节，让手指接触时能让步，受载时仍有支撑。">
+<link rel="icon" href="/img/favicon.png"><link rel="stylesheet" href="/papers/assets/library.css">
+
+
+<script src="/papers/assets/library.js" defer></script></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap" aria-label="主导航"><a class="brand" href="/papers/"><i aria-hidden="true"></i>论文图书馆</a><a href="/">返回博客</a></nav></header>
+<main class="wrap reader" id="main">
+<nav class="breadcrumb" aria-label="当前位置"><a href="/papers/">全部馆藏</a><span aria-hidden="true">/</span><span>CRAFT</span></nav>
+<header class="reader-head"><p class="kicker">RSS 2026 · 双语导读 · 入馆 <time datetime="2026-12-21">2026-12-21</time></p>
+<h1>CRAFT：机械手要抓树莓，究竟哪里该软？</h1><p class="reader-english" lang="en">CRAFT: A Tendon-Driven Hand with Hybrid Hard-Soft Compliance</p><p class="authors">Leo Lin, Shivansh Patel, Jay Moon, Svetlana Lazebnik, Unnat Jain</p><ul class="tags" aria-label="主题"><li>灵巧手</li><li>刚柔耦合</li><li>腱驱动</li></ul>
+<div class="source-links"><a href="https://arxiv.org/html/2603.12120">英文原文</a><a href="https://roboticsproceedings.org/rss22/p192.html">RSS 论文页</a><a href="https://craft-hand.github.io/">项目演示</a><a href="https://github.com/craft-hand/CRAFT-hand-MJCF">仿真模型</a><button class="bookmark" type="button" hidden data-save="craft-hand" aria-pressed="false" aria-label="加入想读：CRAFT"><span aria-hidden="true">＋</span> <b>想读</b></button></div></header>
+<nav class="toc" aria-label="导读目录"><a href="#exhibit">先看展品：软一点的地方在哪里？</a><a href="#background">研究背景：既要让步，也要握得住</a><a href="#problem">经典问题：顺应性该放在哪里？</a><a href="#method">常规解法：全硬靠控制，全软靠形变</a><a href="#evidence">本文证据：同电机拉脱对比</a><a href="#idea">可验证小实验：不改其他东西，只换软的位置</a></nav>
+<fieldset class="view" hidden data-view><legend>阅读语言</legend><label><input type="radio" name="language" value="both" checked>中英对照</label><label><input type="radio" name="language" value="zh">中文</label><label><input type="radio" name="language" value="en">English</label></fieldset>
+<article aria-label="双语论文导读"><section class="reading-section" id="exhibit"><h2><span lang="zh-CN">先看展品：软一点的地方在哪里？</span><small lang="en">The exhibit: where does the finger give?</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">先看项目页的树莓演示。指尖贴上果实时，会让步的是关节附近的软材料，支撑手指的指节仍是硬的。作者用遥操作展示了这种抓取，不是让机械手自己学会辨认或摘取树莓。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Start with the authors’ raspberry demonstration. As the fingers meet the fruit, soft material around the joints can yield while the load-bearing links stay rigid. This is a teleoperated grasp demonstration, not an autonomous harvesting result.</p></div></div>
+<a class="citation" href="https://craft-hand.github.io/">作者项目页：Pick Raspberry</a></section><section class="reading-section" id="background"><h2><span lang="zh-CN">研究背景：既要让步，也要握得住</span><small lang="en">Background: give on contact, hold under load</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">机械手接触薄软或易碎物体时，小小的位置偏差就可能带来较大的接触力。但提起物体后，手指又得承受载荷。搬运和拾取都用同一只手时，这两个要求往往出现在同一个动作里。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">A small position error can produce a large contact force when grasping a delicate object. Once the object is lifted, the same fingers must carry the load. A single pick-and-place motion can therefore demand both properties.</p></div></div>
+</section><section class="reading-section" id="problem"><h2><span lang="zh-CN">经典问题：顺应性该放在哪里？</span><small lang="en">Classic problem: where should compliance live?</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">顺应性就是受力时允许产生形变。在这里，有用的形变是碰到物体时的一点让步，不是整根指节受载后都弯走。问题是怎样分配软硬材料，既让关节能缓冲扰动，又让手指沿可重复的路径弯曲。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Compliance means allowing motion under load. A little give at contact can be useful; bending an entire load-bearing link may not be. The design question is where to place compliance without losing a repeatable flexion path.</p></div></div>
+</section><section class="reading-section" id="method"><h2><span lang="zh-CN">常规解法：全硬靠控制，全软靠形变</span><small lang="en">Conventional approaches: stiff links or distributed softness</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">刚性手指容易描述和控制，常配合力反馈避免压得太重。软结构能靠自身形变适应物体，但均匀变软也可能让承载路径变得难预测。CRAFT 保留硬指节，把软材料集中到关节，并用滚动接触面约束弯曲轨迹；电机通过腱绳拉动手指。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Rigid fingers are straightforward to model and can use force feedback to limit squeezing. A softer structure conforms passively, but softness everywhere can make its loaded shape harder to predict. CRAFT keeps links rigid, concentrates soft material at joints, and uses rolling contact to guide tendon-driven flexion.</p></div></div>
+</section><section class="reading-section" id="evidence"><h2><span lang="zh-CN">本文证据：同电机拉脱对比</span><small lang="en">Evidence: a same-motor pull-out comparison</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">表 I 用同型号电机比较 CRAFT 与刚性 LEAP 基线：把单指弯到位再反向拉，直到打滑或偏离目标超过 15°。测得 15.29 N 对 8.67 N。两只手的传动和结构同时不同，不能把差异单独归因于软关节，也不能把单指数据当作整手抓取成功率。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">In Table I, both CRAFT and the rigid LEAP baseline used the same motor model. A flexed finger was pulled in the opposing direction until slip or more than 15 degrees of deflection: 15.29 N versus 8.67 N. Transmission and structure both differ, so the test cannot isolate joint softness or predict whole-hand grasp success.</p></div></div>
+<a class="citation" href="https://arxiv.org/html/2603.12120#S5.SS1">原文 §V-A，表 I</a></section><section class="reading-section" id="idea"><h2><span lang="zh-CN">可验证小实验：不改其他东西，只换软的位置</span><small lang="en">A small test: move the compliance, hold the rest fixed</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">用二维准静态弹簧模型，固定手指几何、闭合指令和标称整体刚度，只改变顺应性集中在关节还是分布于指节。对同一组物体位置偏差，记录闭合终点的接触反力；再在相同外载下比较指尖位移。假设关节集中顺应能在同等闭合误差下保留更稳定的承载路径。结果会受接触方向和弹簧标定影响，不当作实机拉脱复现。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Use a planar quasi-static spring model with fixed geometry, closing command, and nominal overall stiffness. Move compliance between the joints and the links. For identical object offsets, record the contact reaction at the closing command, then compare fingertip displacement under a standardized external load. Test whether localized compliance better preserves the loaded geometry; contact angle and spring calibration matter. This does not reproduce the hardware pull-out test.</p></div></div>
+</section></article>
+<p class="scope">以上为中英对照导读。论文全文请通过英文原文链接阅读。</p>
+</main>
+<footer class="site-footer"><div class="wrap"><a href="/">我的博客</a><span>机器人与机械臂 · 双语研究馆藏</span></div></footer>
+</body></html>
