@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TouchGuide：两只机械臂交接薯片，怎样才不会夹碎？ · 论文图书馆</title><meta name="description" content="让视觉策略先提粗动作，再用独立接触模型修正采样后段。">
+<link rel="icon" href="/img/favicon.png"><link rel="stylesheet" href="/papers/assets/library.css">
+
+
+<script src="/papers/assets/library.js" defer></script></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap" aria-label="主导航"><a class="brand" href="/papers/"><i aria-hidden="true"></i>论文图书馆</a><a href="/">返回博客</a></nav></header>
+<main class="wrap reader" id="main">
+<nav class="breadcrumb" aria-label="当前位置"><a href="/papers/">全部馆藏</a><span aria-hidden="true">/</span><span>TouchGuide</span></nav>
+<header class="reader-head"><p class="kicker">RSS 2026 · 双语导读 · 入馆 <time datetime="2026-12-22">2026-12-22</time></p>
+<h1>TouchGuide：两只机械臂交接薯片，怎样才不会夹碎？</h1><p class="reader-english" lang="en">TouchGuide: Inference-Time Steering of Visuomotor Policies via Touch Guidance</p><p class="authors">Zhemeng Zhang, Jiahua Ma, Xincheng Yang, Xin Wen, Yuzhi Zhang, Boyan Li, Yiran Qin, Jin Liu, Can Zhao, Li Kang, Haoqin Hong, Zhenfei Yin, Philip Torr, Hao Su, Ruimao Zhang, Daolin Ma</p><ul class="tags" aria-label="主题"><li>触觉引导</li><li>机械臂</li><li>推理时控制</li></ul>
+<div class="source-links"><a href="https://arxiv.org/html/2601.20239">英文原文</a><a href="https://roboticsproceedings.org/rss22/p078.html">RSS 论文页</a><a href="https://martelzhang.github.io/touchguide/">项目演示</a><a href="https://github.com/martelzhang/TouchGuide">开源代码</a><button class="bookmark" type="button" hidden data-save="touchguide" aria-pressed="false" aria-label="加入想读：TouchGuide"><span aria-hidden="true">＋</span> <b>想读</b></button></div></header>
+<nav class="toc" aria-label="导读目录"><a href="#exhibit">先看展品：薯片到了，没碎才算成功</a><a href="#background">研究背景：看得见目标，不一定看得清接触</a><a href="#problem">经典问题：在哪一步让触觉介入？</a><a href="#method">常规解法：把触觉拼进输入，或者碰到再纠正</a><a href="#evidence">本文证据：交接薯片的三组对照</a><a href="#idea">可验证小实验：只在交接前重排候选动作</a></nav>
+<fieldset class="view" hidden data-view><legend>阅读语言</legend><label><input type="radio" name="language" value="both" checked>中英对照</label><label><input type="radio" name="language" value="zh">中文</label><label><input type="radio" name="language" value="en">English</label></fieldset>
+<article aria-label="双语论文导读"><section class="reading-section" id="exhibit"><h2><span lang="zh-CN">先看展品：薯片到了，没碎才算成功</span><small lang="en">The exhibit: the chip has to arrive intact</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">两只机械臂在空中交接一片薯片。接手的夹爪不仅得对准，还要夹得刚好：太松会掉，太紧会碎。光看最后放进容器的动作，还分不清交接做对了没有。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Two robot arms pass a potato chip in midair. The receiving gripper must line up and close just enough: too loose and the chip falls, too tight and it breaks. Reaching the container is not enough to count as success.</p></div></div>
+<a class="citation" href="https://martelzhang.github.io/touchguide/">作者演示：Chip Handover</a></section><section class="reading-section" id="background"><h2><span lang="zh-CN">研究背景：看得见目标，不一定看得清接触</span><small lang="en">Background: a visible target can still hide the contact</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">在机械臂末端，薄片被夹爪遮住的那部分恰恰影响下一步动作。视觉适合判断大致往哪里去，触觉则能补上夹住以后物体的位置和接触变化。后者在交接、穿鞋带这类任务里尤其重要。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">At the gripper, the very part that is hidden from the camera can determine the next move. Vision is useful for deciding where to go, while touch can help reveal the object’s state in the grip. That distinction matters for handovers and threading a shoelace.</p></div></div>
+</section><section class="reading-section" id="problem"><h2><span lang="zh-CN">经典问题：在哪一步让触觉介入？</span><small lang="en">Classic problem: when should touch enter?</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">不是每一个动作都需要同样多的触觉信息。远处接近主要靠视觉；临近交接时，候选动作之间很小的差异就会决定接触结果。要解决的是怎样保留视觉策略的粗动作，同时在采样后段修正它。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Not every action needs the same amount of tactile information. Vision can dominate the approach; near handover, small differences between candidate commands can change contact outcomes. The question is how to preserve a useful visual proposal while adjusting it late in sampling.</p></div></div>
+</section><section class="reading-section" id="method"><h2><span lang="zh-CN">常规解法：把触觉拼进输入，或者碰到再纠正</span><small lang="en">Conventional approaches: fuse inputs or react after touch</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">一种做法是将视觉和触觉特征一起交给策略训练，另一种是在接触异常后才触发纠偏。前者不一定会充分利用变化细微的触觉特征，后者则可能错过首次接触。TouchGuide 不重训视觉基座，但要用任务示范训练一个独立接触模型，再用其可行性评分引导后期采样。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">One option is to train a policy with visual and tactile features together; another is to correct once contact changes. The first may underuse subtle tactile cues, and the second can miss the first touch. TouchGuide leaves the base policy unchanged but trains a separate task-specific model from demonstrations; its feasibility score guides later sampling.</p></div></div>
+</section><section class="reading-section" id="evidence"><h2><span lang="zh-CN">本文证据：交接薯片的三组对照</span><small lang="en">Evidence: three chip-handover results</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">表 I 在薯片交接任务中报告：π₀.₅ 基线成功率 25%，直接加入触觉观测为 15%，用触觉图像版本 TouchGuide 引导后为 60%。每种方法在该任务跑 20 次，成功要求在时限内完整放入容器。这是特定任务和硬件的对照，不表示直接加入触觉总是有害。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Table I reports 25% chip-handover success for the π₀.₅ baseline, 15% with tactile observations added directly, and 60% with TouchGuide’s tactile-image variant. Each method had 20 trials; success meant reaching the container with the chip intact within the time limit. This comparison is specific to the task and hardware.</p></div></div>
+<a class="citation" href="https://arxiv.org/html/2601.20239#S5">原文 §V-A/B，表 I</a></section><section class="reading-section" id="idea"><h2><span lang="zh-CN">可验证小实验：只在交接前重排候选动作</span><small lang="en">A small test: rerank candidates only near handover</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">做一个二维薄片交接模型：每个位置误差下保留同一批候选闭合量，对比只按视觉对齐打分，和临近接触时再用模拟夹持力窗口重排。记录掉落代理、过力代理及候选全部不可行的次数。假设后段重排会减少过力；扫描传感噪声与力窗误设，看看好处什么时候消失。它只是代理模型，不是薯片断裂实验。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Use a planar handover toy model. Keep the same candidate closures at each position error. Compare ranking by visual alignment alone with late reranking using a simulated grip-force window. Track drop proxies, overload proxies, and cases with no feasible candidate. Test whether reranking reduces overload, then sweep sensor noise and a miscalibrated force window to see where it stops helping. This is not a fracture experiment.</p></div></div>
+</section></article>
+<p class="scope">以上为中英对照导读。论文全文请通过英文原文链接阅读。</p>
+<aside class="related"><h2>相关馆藏</h2><ul><li><a href="/papers/dexgrasp-zero/">DexGrasp-Zero · DexGrasp-Zero：换一只机械手，抓取策略还能用吗？</a></li><li><a href="/papers/tactic-whole-arm/">TACTIC · TACTIC：夹爪没碰到，机械臂的肘部碰到了怎么办？</a></li><li><a href="/papers/dexevolve/">DexEvolve · DexEvolve：能稳稳抓住把手，为什么还要找第二种握法？</a></li></ul></aside></main>
+<footer class="site-footer"><div class="wrap"><a href="/">我的博客</a><span>机器人与机械臂 · 双语研究馆藏</span></div></footer>
+</body></html>
