@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GHOST：让机械臂先决定下一步目标，再学习如何到达 · 论文图书馆</title><meta name="description" content="将人类示范用于预测下一步三维子目标，让机器人专用的扩散控制器负责执行；用分层消融定位迁移瓶颈。">
+<link rel="icon" href="/img/favicon.png"><link rel="stylesheet" href="/papers/assets/library.css">
+
+
+<script src="/papers/assets/library.js" defer></script></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap" aria-label="主导航"><a class="brand" href="/papers/"><i aria-hidden="true"></i>论文图书馆</a><a href="/">返回博客</a></nav></header>
+<main class="wrap reader" id="main">
+<nav class="breadcrumb" aria-label="当前位置"><a href="/papers/">全部馆藏</a><span aria-hidden="true">/</span><span>GHOST</span></nav>
+<header class="reader-head"><p class="kicker">RSS 2026 · 双语导读 · 入馆 <time datetime="2026-12-26">2026-12-26</time></p>
+<h1>GHOST：让机械臂先决定下一步目标，再学习如何到达</h1><p class="reader-english" lang="en">GHOST: Hierarchical Sub-Goal Policies for Generalizing Robot Manipulation</p><p class="authors">Sriram Krishna, Ben Eisner, Haotian Zhan, Ying Yuan, Haoyu Zhen, Chuang Gan, Shubham Tulsiani, David Held</p><ul class="tags" aria-label="主题"><li>分层模仿学习</li><li>Transformer</li><li>子目标预测</li><li>Diffusion Policy</li><li>人机迁移</li></ul>
+<div class="source-links"><a href="https://arxiv.org/html/2606.10025">英文原文</a><a href="https://roboticsproceedings.org/rss22/p055.html">RSS 论文页</a><a href="https://ghost-human-demo.github.io/">项目演示</a><a href="https://github.com/r-pad/ghost">高层策略代码</a><button class="bookmark" type="button" hidden data-save="ghost" aria-pressed="false" aria-label="加入想读：GHOST"><span aria-hidden="true">＋</span> <b>想读</b></button></div></header>
+<nav class="toc" aria-label="导读目录"><a href="#exhibit">先看展品：机器人为什么没有折好毛巾？</a><a href="#background">研究背景：机器人示范不够用</a><a href="#problem">经典问题：任务意图与动作控制能否分离？</a><a href="#method">常规解法与 GHOST 的空间接口</a><a href="#evidence">本文贡献与证据：问题究竟出在哪一层？</a><a href="#idea">可验证小实验：分别测量选错目标和执行偏差</a></nav>
+<fieldset class="view" hidden data-view><legend>阅读语言</legend><label><input type="radio" name="language" value="both" checked>中英对照</label><label><input type="radio" name="language" value="zh">中文</label><label><input type="radio" name="language" value="en">English</label></fieldset>
+<article aria-label="双语论文导读"><section class="reading-section" id="exhibit"><h2><span lang="zh-CN">先看展品：机器人为什么没有折好毛巾？</span><small lang="en">The exhibit: why did the towel fold fail?</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">看作者的折毛巾演示。假如机械臂没能完成最后一折，有两种截然不同的原因：选错了应该抓住的位置，或者位置选对了却没有抓稳。观察演示中的目标预测可视化，试着分别判断目标和执行。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Watch the towel-folding demonstrations. A missed fold may start with a poorly chosen grasp location or with poor execution of a sensible grasp. Inspect the goal overlays and try to distinguish these failure modes.</p></div></div>
+<a class="citation" href="https://ghost-human-demo.github.io/">作者演示；原文 Fig. 7</a></section><section class="reading-section" id="background"><h2><span lang="zh-CN">研究背景：机器人示范不够用</span><small lang="en">Background: robot demonstrations are limited</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">同一种抓放技能可以用于不同物体，但逐个收集机器人的动作轨迹很费力。人类演示更容易获得，人的手和机器夹爪却有不同结构。直接复制关节动作并不可行；怎样利用人类演示而不要求动作逐一对应？</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">A learned grasp-and-place skill may apply to many objects. Collecting robot trajectories for each variation is costly. Human demonstrations are easier to obtain, but hands and grippers have different geometry.</p></div></div>
+</section><section class="reading-section" id="problem"><h2><span lang="zh-CN">经典问题：任务意图与动作控制能否分离？</span><small lang="en">Classic problem: separating intent from control</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">子目标是完成任务途中应达到的局部状态，例如在下一次抓取时夹爪应位于哪里、朝向如何。把一个长任务拆成若干子目标，可能让原有技能组合成新任务；如果子目标本身不可靠，执行再准确也无法补救。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Sub-goals describe intermediate states, such as the pose required for the next grasp. Reusing skills across a sequence of such states can help with new tasks; accurate motion alone cannot rescue a wrong target.</p></div></div>
+</section><section class="reading-section" id="method"><h2><span lang="zh-CN">常规解法与 GHOST 的空间接口</span><small lang="en">Conventional policies and GHOST&#39;s spatial interface</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">常规端到端模仿学习直接从观测生成动作，适合训练分布内的任务。GHOST 将它拆为高层 Transformer 与低层 Diffusion Policy：高层根据多视角 RGB-D 特征预测三维夹爪关键点的候选目标分布，用人和机器人示范训练；低层只学习机器人动作。图 6 将三维目标投影到每台相机的二维图像，再变成距离热图，作为低层控制器的条件。这样无需将人手关节动作一一重定向到夹爪。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">A flat policy maps observations to robot commands. GHOST instead uses a Transformer to propose spatial targets from RGB-D views. Human and robot examples train this module; robot trajectories train the diffusion controller. Projected keypoints become image-space distance fields (Figure 6), providing a shared interface.</p></div></div>
+<a class="citation" href="https://arxiv.org/html/2606.10025#S4">原文 §IV-C / Fig. 3–6</a></section><section class="reading-section" id="evidence"><h2><span lang="zh-CN">本文贡献与证据：问题究竟出在哪一层？</span><small lang="en">Evidence: which layer is the bottleneck?</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">附录 E 表 IX 固定低层控制器（训练时未见过折毛巾数据），把高层的相关人类示范改成额外 25 条机器人遥操作示范，最终成功率由 40% 升至 90%。这是单独的高层消融，不是主实验表 IV 的 36.7% 对 16.7%，更不是整个系统零样本达到 90%。结果表明该设置下目标估计仍是关键瓶颈；长序列误差和人手姿态估计误差仍是限制。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Appendix E, Table IX holds the controller fixed and replaces human towel data for the goal predictor with 25 robot demonstrations. Final task success rises from 40% to 90%. This ablation is distinct from the main towel evaluation. The oracle system is not fully zero-shot; estimation errors remain a limitation.</p></div></div>
+<a class="citation" href="https://arxiv.org/html/2606.10025#A5">原文 Appendix E / Table IX；§VI</a></section><section class="reading-section" id="idea"><h2><span lang="zh-CN">可验证小实验：分别测量选错目标和执行偏差</span><small lang="en">Small experiment: measuring target and tracking errors separately</small></h2>
+<div class="paired"><div data-language="zh"><span class="language" lang="zh-CN">中文</span><p lang="zh-CN">用一维模拟即可。设当前位置 p=0，正确目标为 10 cm，每次更新 p←p+k(g−p)，共四次。固定 k=0.6，比较准确目标 g=10 与 g=10+e，e 取 −4、−2、0、2、4 cm；再固定准确目标，把控制增益改为 0.2。记录目标误差 |g−10|、跟踪误差 |p−g|、最终任务误差 |p−10|，以最终误差不超过 2 cm 为成功。假设噪声主要增加目标误差，低增益主要增加跟踪误差。扩展时用二维轨迹和多个子目标。该模型没有碰撞、抓取、视觉或真实接触，不是 GHOST 的复现。</p></div>
+<div data-language="en"><span class="language" lang="en">ENGLISH</span><p lang="en">Set a scalar position p=0 and true target 10 cm. Apply p←p+k(g−p) four times. With k=0.6 compare exact goals against offsets −4, −2, 0, 2, 4 cm; then use exact goals with k=0.2. Report goal, tracking and final task errors separately, counting errors within 2 cm as success. Test whether noisy goals and slow control produce distinct signatures. This toy model excludes contact, perception and grasping; it is not a reproduction.</p></div></div>
+</section></article>
+<p class="scope">以上为中英对照导读。论文全文请通过英文原文链接阅读。</p>
+<aside class="related"><h2>相关馆藏</h2><ul><li><a href="/papers/vitacformer/">ViTacFormer · ViTacFormer：手指看不见孔口，如何提前感知接触？</a></li></ul></aside></main>
+<footer class="site-footer"><div class="wrap"><a href="/">我的博客</a><span>机器人与机械臂 · 双语研究馆藏</span></div></footer>
+</body></html>
